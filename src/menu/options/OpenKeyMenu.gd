@@ -1,6 +1,6 @@
 extends CanvasItem
 
-export var is_gamepad := false
+@export var is_gamepad := false
 
 func act():
 	KeyMenu.is_gamepad = is_gamepad

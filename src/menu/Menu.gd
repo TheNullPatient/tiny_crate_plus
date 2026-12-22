@@ -1,28 +1,28 @@
 extends Node
 class_name Menu
 
-export var is_open = false
-export var is_sub := false
+@export var is_open = false
+@export var is_sub := false
 
-export var parent_path : NodePath = ""
-onready var parent_node = get_node_or_null(parent_path)
+@export var parent_path : NodePath = ""
+@onready var parent_node = get_node_or_null(parent_path)
 
-export var list_path : NodePath = ""
-onready var list_node : Control = get_node_or_null(list_path)
-onready var list := []
+@export var list_path : NodePath = ""
+@onready var list_node : Control = get_node_or_null(list_path)
+@onready var list := []
 
-export var cursor_path : NodePath = ""
-onready var cursor_node : Control = get_node_or_null(cursor_path)
-export var cursor := 0 setget set_cursor
-export var cursor_expand := Vector2.ZERO
-export var cursor_lerp := 0.2
-export var is_audio_scroll = false
-export var is_sub_visible := false
-export var is_audio_back := false
-export var is_audio_yes := false
+@export var cursor_path : NodePath = ""
+@onready var cursor_node : Control = get_node_or_null(cursor_path)
+@export var cursor := 0: set = set_cursor
+@export var cursor_expand := Vector2.ZERO
+@export var cursor_lerp := 0.2
+@export var is_audio_scroll = false
+@export var is_sub_visible := false
+@export var is_audio_back := false
+@export var is_audio_yes := false
 
-export var scroll_path : NodePath = ""
-onready var scroll_node : Control = get_node_or_null(scroll_path)
+@export var scroll_path : NodePath = ""
+@onready var scroll_node : Control = get_node_or_null(scroll_path)
 
 var last_menu = null
 
@@ -30,18 +30,18 @@ var open_clock := 0.0
 var open_time := 0.1
 var key_time := 0.1
 
-export var is_close_btn_no := false
-export var is_color := false
-export var color_on := Color.white
-export var color_off := Color(0.8,0.8,0.8,1.0)
+@export var is_close_btn_no := false
+@export var is_color := false
+@export var color_on := Color.WHITE
+@export var color_off := Color(0.8,0.8,0.8,1.0)
 
-export var ui_expand := true
-export var ui_top := false
-export var ui_arrows := true
-export var ui_x := true
-export var ui_c := true
-export var ui_stack := false
-export var ui_v := false
+@export var ui_expand := true
+@export var ui_top := false
+@export var ui_arrows := true
+@export var ui_x := true
+@export var ui_c := true
+@export var ui_stack := false
+@export var ui_v := false
 
 func _ready():
 	make_list(list_node)
@@ -97,10 +97,10 @@ func btn_y(arg := 0):
 	if arg != 0:
 		self.cursor += arg
 		if is_audio_scroll:
-			 Audio.play("menu_scroll", 0.8, 1.2)
+			Audio.play("menu_scroll", 0.8, 1.2)
 
 func btn_x(arg):
-	if list[cursor].has_method("scroll"):
+	if list.size() > cursor and list[cursor].has_method("scroll"):
 		list[cursor].scroll(arg)
 
 func _physics_process(delta):
@@ -110,13 +110,17 @@ func menu_process(delta):
 	open_clock = max(0, open_clock - delta)
 	
 	if is_instance_valid(cursor_node) and list.size() > cursor:
-		cursor_node.rect_size = cursor_node.rect_size.linear_interpolate(list[cursor].rect_size + cursor_expand, cursor_lerp)
-		cursor_node.rect_global_position = cursor_node.rect_global_position.linear_interpolate(list[cursor].rect_global_position - (cursor_expand * 0.5), cursor_lerp)
+		cursor_node.size = cursor_node.size.lerp(list[cursor].size + cursor_expand, cursor_lerp)
+		cursor_node.global_position = cursor_node.global_position.lerp(list[cursor].global_position - (cursor_expand * 0.5), cursor_lerp)
 		
 		if is_instance_valid(scroll_node):
-			scroll_node.rect_position.y = 64 - cursor_node.rect_position.y - (cursor_node.rect_size.y * 0.5)
+			scroll_node.position.y = 64 - cursor_node.position.y - (cursor_node.size.y * 0.5)
 
 func set_cursor(arg := cursor):
+	if list.size() == 0:
+		cursor = 0
+		on_cursor()
+		return
 	if list.size() > cursor and list[cursor].has_method("deselect"): list[cursor].deselect()
 	cursor = clamp(arg, 0, list.size() - 1)
 	if list.size() > cursor and list[cursor].has_method("select"): list[cursor].select()

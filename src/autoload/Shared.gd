@@ -1,8 +1,8 @@
 extends Node
 
-onready var node_ghost := $Ghost
-onready var node_ghosts := $Ghosts
-onready var cam := $Cam
+@onready var node_ghost := $Ghost
+@onready var node_ghosts := $Ghosts
+@onready var cam := $Cam
 
 var ghosts := []
 var ghost_count := 10
@@ -71,7 +71,7 @@ var is_faster := false
 var is_faster_note := false
 
 var username := "crate_kid"
-export (Array, Color) var palette := []
+@export var palette := [] # (Array, Color)
 var player_colors = [8, 0, 11, 13]
 var preset_palettes = [[7, 13, 6, 3], [8, 0, 11, 13], [11, 7, 9, 0], [12, 1, 7, 5], [9, 8, 12, 3]]
 var last_palette = -1
@@ -79,8 +79,8 @@ var last_palette = -1
 var time_elapsed := 0
 var auto_save_clock := 0
 var auto_save_time := 1800
-var window_option := 0 setget set_window_option
-var background_option := 10 setget set_background_option
+var window_option := 0: set = set_window_option
+var background_option := 10: set = set_background_option
 signal background_signal
 
 func _ready():
@@ -98,14 +98,10 @@ func _ready():
 		set_bus_volume(i, 7)
 	
 	# make save folders
-	var dir = Directory.new()
-	if !dir.open(save_path) == OK:
-		dir.make_dir(save_path)
+	DirAccess.make_dir_recursive_absolute(save_path)
 	
 	for i in save_limit:
-		var s = save_path + str(i)
-		if !dir.open(s) == OK:
-			dir.make_dir(s)
+		DirAccess.make_dir_recursive_absolute(save_path + str(i))
 	
 	# get all maps
 	for i in dir_list(map_dir):
@@ -117,7 +113,7 @@ func _ready():
 	KeyMenu.default_keys()
 	load_keys()
 	
-	Wipe.connect("finish", self, "wipe_finish")
+	Wipe.connect("finish", Callable(self, "wipe_finish"))
 
 func _input(event):
 	var joy = event is InputEventJoypadButton or event is InputEventJoypadMotion
@@ -168,7 +164,7 @@ func _physics_process(delta):
 func wipe_scene(arg := scene_path, timer := 0.0):
 	if Wipe.is_wipe: return
 	if timer > 0.0:
-		yield(get_tree().create_timer(timer), "timeout")
+		await get_tree().create_timer(timer).timeout
 		if Wipe.is_wipe: return
 	scene_last = scene_path
 	scene_path = arg.replace(" ", "")
@@ -191,7 +187,7 @@ func change_map():
 	if is_win:
 		save_replays()
 	
-	get_tree().change_scene_to(load(scene_path))
+	get_tree().change_scene_to_packed(load(scene_path))
 	
 	is_win = false
 	is_save = false
@@ -246,7 +242,7 @@ func setup_ghosts():
 		var m = map_name + ("-note" if is_replay_note else "")
 	
 		if replays[save_slot].has(m):
-			replays[save_slot][m].sort_custom(self, "sort_replays")
+			replays[save_slot][m].sort_custom(Callable(self, "sort_replays"))
 			
 			for i in min(ghost_count, replays[save_slot][m].size()):
 				var r = replays[save_slot][m][i].duplicate()
@@ -266,17 +262,20 @@ func time_to_string(arg := 0.0, mod := 60.0):
 ### Saving and Loading
 
 func save_file(fname, arg):
-	var file = File.new()
-	if OK == file.open(str(fname), File.WRITE):
+	var file = FileAccess.open(str(fname), FileAccess.WRITE)
+	if file != null:
 		file.store_string(arg)
 		file.close()
 
 func load_file(fname = ""):
-	var file = File.new()
-	if OK == file.open(str(fname), File.READ):
+	if !FileAccess.file_exists(str(fname)):
+		return null
+	var file = FileAccess.open(str(fname), FileAccess.READ)
+	if file != null:
 		var content = file.get_as_text()
 		file.close()
 		return content
+	return null
 
 func save():
 	var data = {}
@@ -287,7 +286,7 @@ func save():
 	
 	save_data[save_slot]["username"] = username
 	
-	save_file(save_path + str(save_slot) + "/" + save_filename, JSON.print(data, "\t"))
+	save_file(save_path + str(save_slot) + "/" + save_filename, JSON.stringify(data, "\t"))
 
 func load_slots():
 	for i in save_limit:
@@ -297,13 +296,22 @@ func load_slots():
 func save_keys(path := keys_path):
 	var s_keys = SaveDict.new()
 	for a in InputMap.get_actions():
-		s_keys.dict[a] = InputMap.get_action_list(a)
+		s_keys.dict[a] = InputMap.action_get_events(a)
 	
-	ResourceSaver.save(save_path + path, s_keys)
+	ResourceSaver.save(s_keys, save_path + path)
 
 func load_keys(path := keys_path):
-	if !ResourceLoader.exists(save_path + path): return
-	var r = load(save_path + path)
+	var full_path = save_path + path
+	if !FileAccess.file_exists(full_path): return
+	
+	# Migrate key bindings saved by Godot 3 (old "scancode" and joypad numbering).
+	var raw = FileAccess.get_file_as_string(full_path)
+	if raw.contains("\nscancode =") or raw.contains("format=2"):
+		if _load_legacy_keys(raw):
+			save_keys(path)
+		return
+	
+	var r = load(full_path)
 	
 	if r is SaveDict:
 		for a in r.dict.keys():
@@ -313,14 +321,69 @@ func load_keys(path := keys_path):
 				for e in r.dict[a]:
 					InputMap.action_add_event(a, e)
 
+func _load_legacy_keys(raw: String):
+	# Godot 3 -> 4 joypad button numbers used by Tiny Crate's default bindings.
+	var joy_map = {4: 9, 5: 10, 10: 4, 11: 6, 12: 11, 13: 12, 14: 13, 15: 14}
+	var events := {}
+	var cur_event = null
+	var in_resource := false
+	for line in raw.split("\n"):
+		line = line.strip_edges()
+		if line.begins_with("[sub_resource type=\"InputEvent"):
+			var t = line.get_slice('"', 1)
+			var id = int(line.get_slice("id=", 1))
+			cur_event = null
+			if t == "InputEventKey":
+				cur_event = InputEventKey.new()
+			elif t == "InputEventJoypadButton":
+				cur_event = InputEventJoypadButton.new()
+			elif t == "InputEventJoypadMotion":
+				cur_event = InputEventJoypadMotion.new()
+			if cur_event:
+				cur_event.device = 0
+				events[id] = cur_event
+		elif line.begins_with("[resource]"):
+			cur_event = null
+			in_resource = true
+		elif line.begins_with("scancode = ") and cur_event is InputEventKey:
+			var sc = int(line.get_slice("=", 1).strip_edges())
+			if sc >= 0x01000000:
+				sc = (sc & 0x00FFFFFF) | 0x00400000
+			cur_event.keycode = sc
+		elif line.begins_with("physical_scancode = ") and cur_event is InputEventKey:
+			var sc = int(line.get_slice("=", 1).strip_edges())
+			if sc > 0 and sc >= 0x01000000:
+				sc = (sc & 0x00FFFFFF) | 0x00400000
+			cur_event.physical_keycode = sc
+		elif line.begins_with("button_index = ") and cur_event is InputEventJoypadButton:
+			var b = int(line.get_slice("=", 1).strip_edges())
+			cur_event.button_index = joy_map.get(b, b)
+		elif line.begins_with("axis = ") and cur_event is InputEventJoypadMotion:
+			cur_event.axis = int(line.get_slice("=", 1).strip_edges())
+		elif line.begins_with("axis_value = ") and cur_event is InputEventJoypadMotion:
+			cur_event.axis_value = float(line.get_slice("=", 1).strip_edges())
+		elif line.begins_with("\"") and line.contains(": [") and in_resource:
+			var action = line.get_slice('"', 1)
+			if !InputMap.has_action(action): continue
+			InputMap.action_erase_events(action)
+			var ids = []
+			var re = RegEx.new()
+			re.compile("SubResource\\(\\s*(\\d+)\\s*\\)")
+			for m in re.search_all(line):
+				ids.append(int(m.get_string(1)))
+			for id in ids:
+				if events.has(id):
+					InputMap.action_add_event(action, events[id])
+	return true
+
 func set_window_option(arg := window_option):
 	window_option = clamp(arg, 0, 4)
-	OS.window_borderless = window_option == 1 or window_option == 2
-	OS.window_fullscreen = window_option == 3
+	get_window().borderless = window_option == 1 or window_option == 2
+	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (window_option == 3) else Window.MODE_WINDOWED
 	if window_option == 2:
-		OS.window_size = OS.get_screen_size()
+		get_window().size = DisplayServer.screen_get_size()
 	
-	OS.set_window_position(Vector2.ZERO if window_option == 2 else (OS.get_screen_size() * 0.5 - OS.get_window_size() * 0.5))
+	get_window().set_position(Vector2.ZERO if window_option == 2 else (DisplayServer.screen_get_size() * 0.5 - get_window().get_size() * 0.5))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if window_option < 3 else Input.MOUSE_MODE_HIDDEN
 
 func set_background_option(arg := background_option):
@@ -332,22 +395,25 @@ func save_options(path := options_path):
 	data["sfx"] = bus_volume[1]
 	data["ost"] = bus_volume[2]
 	data["touch"] = int(TouchScreen.is_stay)
-	data["full"] = int(OS.window_fullscreen)
+	data["full"] = int(((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN)))
 	data["view"] = int(window_option)
-	var ws = OS.window_size
+	var ws = get_window().size
 	data["size"] = str(ws.x) + "," + str(ws.y)
 	data["back"] = int(background_option)
 	data["time"] = time_elapsed
 	
 	print("save_options, path: ", path, " time: ", time_elapsed)
-	save_file(save_path + options_path, JSON.print(data, "\t"))
+	save_file(save_path + path, JSON.stringify(data, "\t"))
 
 func load_options(path := options_path):
 	var dict = {}
 	var l = load_file(save_path + path)
-	if l: dict = JSON.parse(l).result
+	if l:
+		var parsed = JSON.parse_string(l)
+		if parsed is Dictionary:
+			dict = parsed
 	
-	if !dict.empty():
+	if !dict.is_empty():
 		if dict.has("sfx"):
 			var v = int(dict["sfx"])
 			bus_volume[1] = v
@@ -365,7 +431,7 @@ func load_options(path := options_path):
 		if dict.has("size"):
 			var ws = str(dict["size"]).split_floats(",", false)
 			if ws.size() == 2:
-				OS.window_size = Vector2(float(ws[0]), float(ws[1]))
+				get_window().size = Vector2(float(ws[0]), float(ws[1]))
 				set_window_option()
 		if dict.has("back"):
 			self.background_option = int(dict["back"])
@@ -373,19 +439,21 @@ func load_options(path := options_path):
 			time_elapsed = abs(int(dict["time"]))
 
 func delete_slot(_slot := save_slot):
-	var dir = Directory.new()
-	if dir.open(save_path + str(_slot)) == 0:
-		dir.list_dir_begin(true, true)
+	var dir = DirAccess.open(save_path + str(_slot))
+	if dir != null:
+		dir.list_dir_begin()
 		var fname = dir.get_next()
 		while fname != "":
-			dir.remove(fname)
+			if !dir.current_is_dir():
+				dir.remove(fname)
 			fname = dir.get_next()
+		dir.list_dir_end()
 		
 		replays[_slot] = {}	
 		load_save(_slot)
 
 func save_replays(arg := replay_map, _slot := save_slot):
-	save_file(save_path + str(_slot) + "/" + arg + ".save", JSON.print(replays[save_slot][arg], "\t"))
+	save_file(save_path + str(_slot) + "/" + arg + ".save", JSON.stringify(replays[save_slot][arg], "\t"))
 
 func load_save(_slot = save_slot):
 	save_slot = clamp(_slot, 0, save_limit - 1)
@@ -401,13 +469,17 @@ func load_save(_slot = save_slot):
 	
 	var dict := {}
 	
-	if dict.empty():
+	if dict.is_empty():
 		var l = load_file(save_string)
-		if l: dict = JSON.parse(l).result
-		else: print(save_string + " not found")
+		if l:
+			var parsed = JSON.parse_string(l)
+			if parsed is Dictionary:
+				dict = parsed
+		else:
+			print(save_string + " not found")
 	
 	print(save_slot, " / ", dict)
-	if !dict.empty():
+	if !dict.is_empty():
 		if dict.has("clock"):
 			save_clock = dict["clock"]
 		
@@ -433,8 +505,8 @@ func load_replays(_slot := save_slot):
 	for i in dir_list(s):
 		var l = load_file(s + i)
 		if l:
-			var p = JSON.parse(l).result
-			if p is Array and p[0] is Dictionary and p[0].has("frames"):
+			var p = JSON.parse_string(l)
+			if p is Array and p.size() > 0 and p[0] is Dictionary and p[0].has("frames"):
 				replays[_slot][i.split(".")[0]] = p
 		else:
 			print(s + i + " not found")
@@ -484,7 +556,7 @@ func win():
 	if !replays[save_slot].has(m):
 		replays[save_slot][m] = []
 	replays[save_slot][m].append(replay)
-	replays[save_slot][m].sort_custom(self, "sort_replays")
+	replays[save_slot][m].sort_custom(Callable(self, "sort_replays"))
 	if replays[save_slot][m].size() > ghost_count:
 		replays[save_slot][m].resize(ghost_count)
 	
@@ -544,12 +616,13 @@ func pick_player_colors():
 # look into a folder and return a list of filenames without file extension
 func dir_list(path : String):
 	var array = []
-	var dir = Directory.new()
-	if dir.open(path) == OK:
-		dir.list_dir_begin(true, true)
+	var dir = DirAccess.open(path)
+	if dir != null:
+		dir.list_dir_begin()
 		var file_name = dir.get_next()
 		while file_name:
-			array.append(file_name)
+			if !dir.current_is_dir():
+				array.append(file_name)
 			file_name = dir.get_next()
 		dir.list_dir_end()
 	array.sort()
@@ -559,7 +632,7 @@ func dir_list(path : String):
 
 func set_bus_volume(_bus := 1, _vol := 5):
 	bus_volume[_bus] = clamp(_vol, 0, 10)
-	AudioServer.set_bus_volume_db(_bus, linear2db(bus_volume[_bus] / 10.0))
+	AudioServer.set_bus_volume_db(_bus, linear_to_db(bus_volume[_bus] / 10.0))
 
 func get_all_children(n, a := []):
 	if is_instance_valid(n):
@@ -569,5 +642,5 @@ func get_all_children(n, a := []):
 	return a
 
 func set_fullscreen(arg := false):
-	OS.window_fullscreen = arg
+	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (arg) else Window.MODE_WINDOWED
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if arg else Input.MOUSE_MODE_VISIBLE

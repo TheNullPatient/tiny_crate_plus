@@ -1,21 +1,21 @@
 extends Menu
 
-onready var main_menu := $Control/Main
-onready var quit_menu := $Control/Quit
-onready var slot_menu := $Control/Slot
-onready var open_menu := $Control/Open
-onready var erase_menu := $Control/Erase
-onready var user_label := $Username/Label
-onready var menu_stuff := main_menu.get_children()
-onready var credits_node := $Credits
-onready var stage := $Stage
-onready var cam := Shared.cam
+@onready var main_menu := $Control/Main
+@onready var quit_menu := $Control/Quit
+@onready var slot_menu := $Control/Slot
+@onready var open_menu := $Control/Open
+@onready var erase_menu := $Control/Erase
+@onready var user_label := $Username/Label
+@onready var menu_stuff := main_menu.get_children()
+@onready var credits_node := $Credits
+@onready var stage := $Stage
+@onready var cam := Shared.cam
 
-export var open_player_path : NodePath = ""
-onready var open_player_mat : ShaderMaterial = get_node(open_player_path).material
+@export var open_player_path : NodePath = ""
+@onready var open_player_mat : ShaderMaterial = get_node(open_player_path).material
 
-export var demo_player_path : NodePath = ""
-onready var demo_player_mat : ShaderMaterial = get_node(demo_player_path).sprite_mat
+@export var demo_player_path : NodePath = ""
+@onready var demo_player_mat : ShaderMaterial = get_node(demo_player_path).sprite_mat
 
 var menu_items := []
 var main_items := ["play", "options", "credits"]
@@ -28,9 +28,10 @@ var menu_name := "main"
 var menu_last := menu_name
 var name_offset := 0
 
-export var is_credits := false
+@export var is_credits := false
 
 func _ready():
+	super._ready()
 	randomize()
 	Player.set_palette(demo_player_mat, Shared.pick_player_colors())
 	
@@ -44,13 +45,13 @@ func _ready():
 	open(true)
 
 func menu_process(delta):
-	.menu_process(delta)
+	super.menu_process(delta)
 	
 	if menu_name == "slot":
-		user_label.rect_global_position = cursor_node.rect_global_position + cursor_node.rect_size + Vector2(2, -8)
+		user_label.global_position = cursor_node.global_position + cursor_node.size + Vector2(2, -8)
 	
 	if menu_name == "open":
-		user_label.rect_global_position = user_label.rect_global_position.linear_interpolate(list[0].rect_global_position + Vector2((name_offset * 3) - 12, -8), 0.15)
+		user_label.global_position = user_label.global_position.lerp(list[0].global_position + Vector2((name_offset * 3) - 12, -8), 0.15)
 
 func on_cursor():
 	if menu_name == "slot":
@@ -85,7 +86,7 @@ func btn_yes():
 
 func btn_y(arg := 1):
 	if !is_credits:
-		.btn_y(arg)
+		super.btn_y(arg)
 
 func setup_slots():
 	var slot_items := slot_menu.get_children()
@@ -95,9 +96,9 @@ func setup_slots():
 		var gem_label = si.get_node("Label0")
 		var note_label = si.get_node("Label1")
 		var note_image = si.get_node("Image1")
-		var player_mat = si.get_node("Player/Sprite").material
+		var player_mat = si.get_node("Player/Sprite2D").material
 		
-		if sd.empty():
+		if sd.is_empty():
 			for y in si.get_children():
 				var is_name : bool = y.name == "Label0"
 				y.visible = is_name
@@ -149,7 +150,7 @@ func menu_select(tag : String = menu_items[clamp(cursor, 0, menu_items.size() - 
 			Audio.play("menu_play", 0.9, 1.1)
 			Shared.last_slot = cursor
 			
-			if Shared.save_data[cursor].empty():
+			if Shared.save_data[cursor].is_empty():
 				Shared.load_save(cursor)
 				Shared.wipe_scene(Shared.creator_path)
 			else:

@@ -1,25 +1,27 @@
-tool
+@tool
 extends Actor
 class_name SwitchBlock
 
-export var color := "red"
-export var frame_on := 10
-export var frame_off := 8
+@export var color := "red"
+@export var frame_on := 10
+@export var frame_off := 8
 
-onready var node_sprite : Sprite = $Sprite
+@onready var node_sprite : Sprite2D = $Sprite2D
 
 var is_switch = false
 
 func _ready():
-	if Engine.editor_hint: return
+	super._ready()
+	if Engine.is_editor_hint(): return
 	
 	for i in get_tree().get_nodes_in_group("switch_" + color):
-		i.connect("press", self, "switch_on")
-		i.connect("release", self, "switch_off")
+		i.connect("press", Callable(self, "switch_on"))
+		i.connect("release", Callable(self, "switch_off"))
 		break
 
 func _physics_process(delta):
-	if Engine.editor_hint: return
+	super._physics_process(delta)
+	if Engine.is_editor_hint(): return
 	
 	if is_switch and !is_solid and !is_area_solid_actor(position.x, position.y):
 		is_solid = true

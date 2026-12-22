@@ -1,25 +1,25 @@
 extends Node2D
 
-onready var keyboard := $Menu/Keyboard
+@onready var keyboard := $Menu/Keyboard
 var rows : Array = []#keyboard.get_children()
 
-onready var cursor_node := $Menu/Cursors/Cursor
+@onready var cursor_node := $Menu/Cursors/Cursor
 var cursor_x := 0
 var cursor_y := 0
-onready var arrows := $Menu/Cursors/Arrows.get_children()
-onready var cursors_parent := $Menu/Cursors
+@onready var arrows := $Menu/Cursors/Arrows.get_children()
+@onready var cursors_parent := $Menu/Cursors
 
-onready var name_label := $Menu/Name
-onready var done_node := $Menu/Done
-onready var random_node := $Menu/Random
+@onready var name_label := $Menu/Name
+@onready var done_node := $Menu/Done
+@onready var random_node := $Menu/Random
 
 var colors = [0, 0, 0, 0]
 var swatches = []
 
-onready var player_mat : ShaderMaterial = $Player/Sprite.material
+@onready var player_mat : ShaderMaterial = $Player/Sprite2D.material
 var is_input := true
 var cursor_lerp := 0.2
-export var cursor_expand := Vector2.ZERO
+@export var cursor_expand := Vector2.ZERO
 
 func _ready():
 	# setup rows & columns
@@ -69,7 +69,7 @@ func _input(event):
 			$Stage.rnd()
 		elif is_no:
 			is_input = false
-			if !Shared.save_data[Shared.save_slot].empty(): Shared.is_save = true
+			if !Shared.save_data[Shared.save_slot].is_empty(): Shared.is_save = true
 			Shared.wipe_scene(Shared.main_menu_path)
 			Audio.play("menu_scroll2", 0.8, 1.2)
 	elif cursor_y == clamp(cursor_y, 1, 4):
@@ -86,7 +86,7 @@ func _input(event):
 		# erase letter
 		if is_no:
 			var s = name_label.text
-			s.erase(s.length() - 1, 1)
+			s = s.erase(max(0, s.length() - 1), 1)
 			name_label.text = s
 			Audio.play("menu_exit", 0.8, 1.2)
 		
@@ -109,11 +109,11 @@ func _input(event):
 
 func _physics_process(delta):
 	if is_instance_valid(cursor_node):
-		cursor_node.rect_size = cursor_node.rect_size.linear_interpolate(rows[cursor_y][cursor_x].rect_size + cursor_expand, cursor_lerp)
-		cursor_node.rect_global_position = cursor_node.rect_global_position.linear_interpolate(rows[cursor_y][cursor_x].rect_global_position - (cursor_expand * 0.5), cursor_lerp)
+		cursor_node.size = cursor_node.size.lerp(rows[cursor_y][cursor_x].size + cursor_expand, cursor_lerp)
+		cursor_node.global_position = cursor_node.global_position.lerp(rows[cursor_y][cursor_x].global_position - (cursor_expand * 0.5), cursor_lerp)
 		
-		arrows[0].global_position = cursor_node.rect_global_position + Vector2(-3, 1)
-		arrows[1].global_position = cursor_node.rect_global_position + Vector2(cursor_node.rect_size.x + 3, 1)
+		arrows[0].global_position = cursor_node.global_position + Vector2(-3, 1)
+		arrows[1].global_position = cursor_node.global_position + Vector2(cursor_node.size.x + 3, 1)
 
 func move_cursor(_x := cursor_x, _y = cursor_y):
 	cursor_y = clamp(_y, 0, rows.size() - 1)

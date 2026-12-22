@@ -1,12 +1,12 @@
 extends CanvasItem
 
-onready var gem_label := $VBox/Gems/Label
-onready var gem_time_label := $VBox/Gems/Label2
-onready var note_label := $VBox/Notes/Label
-onready var note_time_label := $VBox/Notes/Label2
-onready var die_label := $VBox/Die/Label
-onready var total_label := $VBox/Total/Label
-onready var total_time_label := $VBox/Total/Label2
+@onready var gem_label := $VBox/Gems/Label
+@onready var gem_time_label := $VBox/Gems/Label2
+@onready var note_label := $VBox/Notes/Label
+@onready var note_time_label := $VBox/Notes/Label2
+@onready var die_label := $VBox/Die/Label
+@onready var total_label := $VBox/Total/Label
+@onready var total_time_label := $VBox/Total/Label2
 
 func _ready():
 	gem_label.text = str(Shared.count_gems)

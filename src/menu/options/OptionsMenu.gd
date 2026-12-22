@@ -5,4 +5,5 @@ func on_open():
 		Shared.save_options()
 
 func _physics_process(delta):
+	super._physics_process(delta)
 	$"%TimeLabel".text = Shared.time_to_string(Shared.time_elapsed)

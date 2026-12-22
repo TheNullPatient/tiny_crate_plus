@@ -1,18 +1,18 @@
-tool
+@tool
 extends Control
 class_name Key
 
-export var action := "" setget set_action
-export var text := "key" setget set_text
-export var font_width := 6
-export var is_refresh := true
-export var is_gamepad := false
-export var is_connect := false setget set_is_connect
+@export var action := "": set = set_action
+@export var text := "key": set = set_text
+@export var font_width := 6
+@export var is_refresh := true
+@export var is_gamepad := false
+@export var is_connect := false: set = set_is_connect
 
-onready var white := $White
-onready var black := $Black
-onready var label := $Label
-onready var sprite := $Sprite
+@onready var white := $White
+@onready var black := $Black
+@onready var label := $Label
+@onready var sprite := $Sprite2D
 
 
 var swap := {"control" : "ctrl",
@@ -72,10 +72,10 @@ var images := {"up" : 0,
 
 
 func _ready():
-	KeyMenu.connect("refresh", self, "refresh")
 	set_action()
 	set_text()
-	if Engine.editor_hint: return
+	if Engine.is_editor_hint(): return
+	KeyMenu.connect("refresh", Callable(self, "refresh"))
 
 func refresh():
 	if is_refresh:
@@ -98,8 +98,8 @@ func set_text(arg := text):
 	
 	var out_size = Vector2(l + 3, 9)
 	var in_size = Vector2(l + 1, 7)
-	rect_min_size = in_size
-	rect_size = in_size
+	custom_minimum_size = in_size
+	size = in_size
 	
 	if is_instance_valid(sprite):
 		sprite.visible = frame > -1
@@ -108,22 +108,22 @@ func set_text(arg := text):
 	if is_instance_valid(label):
 		label.visible = frame < 0
 		label.text = text if frame < 0 else ""
-		label.rect_size = Vector2.ONE
+		label.size = Vector2.ONE
 	if is_instance_valid(white):
 		white.visible = !is_joy
-		white.rect_size = in_size
+		white.size = in_size
 	if is_instance_valid(black):
 		black.visible = !is_joy
-		black.rect_size = out_size
+		black.size = out_size
 	
-	update()
+	queue_redraw()
 
 func set_action(arg := action):
 	action = arg
-	if Engine.editor_hint: return
+	if Engine.is_editor_hint(): return
 	
 	if action != "" and InputMap.has_action(action):
-		var l = InputMap.get_action_list(action)
+		var l = InputMap.action_get_events(action)
 		var e = null
 		
 		for i in l:
@@ -135,14 +135,15 @@ func set_action(arg := action):
 
 func set_is_connect(arg := is_connect):
 	is_connect = arg
+	if Engine.is_editor_hint(): return
 	var s = "signal_gamepad"
 	if is_connect:
-		Shared.connect(s, self, s)
+		Shared.connect(s, Callable(self, s))
 		signal_gamepad()
-	elif Shared.is_connected(s, self, s):
-		Shared.disconnect(s, self, s)
+	elif Shared.is_connected(s, Callable(self, s)):
+		Shared.disconnect(s, Callable(self, s))
 
-static func is_type(event, _is_gamepad := is_gamepad):
+static func is_type(event, _is_gamepad := false):
 	var test = !_is_gamepad and event is InputEventKey
 	if !test:
 		test = _is_gamepad and (event is InputEventJoypadButton or event is InputEventJoypadMotion)
@@ -160,7 +161,7 @@ func parse_event(event : InputEvent):
 			s = str(event.as_text().to_lower())
 	
 	self.text = s
-	update()
+	queue_redraw()
 
 func signal_gamepad():
 	is_gamepad = Shared.is_gamepad

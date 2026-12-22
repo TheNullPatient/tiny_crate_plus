@@ -1,37 +1,37 @@
 extends CanvasLayer
 
-onready var bottom := $Center/Control/Bottom
-onready var arrows := $Center/Control/Bottom/Arrows
-onready var spacer := $Center/Control/Bottom/Spacer
-onready var x := $Center/Control/Bottom/Keys/X
-onready var x_label := $Center/Control/Bottom/Keys/X/Desc
-onready var c := $Center/Control/Bottom/Keys/C
-onready var c_label := $Center/Control/Bottom/Keys/C/Desc
-onready var v := $Center/Control/Bottom/Keys/V
-onready var v_label := $Center/Control/Bottom/Keys/V/Desc
+@onready var bottom := $Center/Control/Bottom
+@onready var arrows := $Center/Control/Bottom/Arrows
+@onready var spacer := $Center/Control/Bottom/Spacer
+@onready var x := $Center/Control/Bottom/Keys/X
+@onready var x_label := $Center/Control/Bottom/Keys/X/Desc
+@onready var c := $Center/Control/Bottom/Keys/C
+@onready var c_label := $Center/Control/Bottom/Keys/C/Desc
+@onready var v := $Center/Control/Bottom/Keys/V
+@onready var v_label := $Center/Control/Bottom/Keys/V/Desc
 
-onready var keys_node := $Center/Control
-onready var top := $Center/Control/Top
-onready var pause_label := $Center/Control/Top/P/Desc
+@onready var keys_node := $Center/Control
+@onready var top := $Center/Control/Top
+@onready var pause_label := $Center/Control/Top/P/Desc
 
-onready var map := $Center/Info/Map
-onready var notes := $Center/Info/Map/Notes
-onready var notes_label := $Center/Info/Map/Notes/Label
-onready var gems := $Center/Info/Map/Gems
-onready var gems_label := $Center/Info/Map/Gems/Label
+@onready var map := $Center/Info/Map
+@onready var notes := $Center/Info/Map/Notes
+@onready var notes_label := $Center/Info/Map/Notes/Label
+@onready var gems := $Center/Info/Map/Gems
+@onready var gems_label := $Center/Info/Map/Gems/Label
 
-onready var stats := $Center/Info/Stats
-onready var stat_time := $Center/Info/Stats/Time
-onready var stat_time_label := $Center/Info/Stats/Time/Label
-onready var stat_note := $Center/Info/Stats/Note
-onready var stat_note_label := $Center/Info/Stats/Note/Label
-onready var stat_die := $Center/Info/Stats/Die
-onready var stat_die_label := $Center/Info/Stats/Die/Label
+@onready var stats := $Center/Info/Stats
+@onready var stat_time := $Center/Info/Stats/Time
+@onready var stat_time_label := $Center/Info/Stats/Time/Label
+@onready var stat_note := $Center/Info/Stats/Note
+@onready var stat_note_label := $Center/Info/Stats/Note/Label
+@onready var stat_die := $Center/Info/Stats/Die
+@onready var stat_die_label := $Center/Info/Stats/Die/Label
 
-onready var user_label := $Center/Control/Top/Username
+@onready var user_label := $Center/Control/Top/Username
 
-export var pos_left := 0
-export var pos_right := 0
+@export var pos_left := 0
+@export var pos_right := 0
 
 
 func _ready():

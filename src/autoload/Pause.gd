@@ -7,22 +7,25 @@ var clock := 0.0
 
 signal pause
 signal unpause
-onready var ghost_label := $Center/Control/Center/VBox/List/Label5
+@onready var ghost_label := $Center/Control/Center/VBox/List/Label5
 var ghost_cursor := 0
 
 func _ready():
-	Wipe.connect("finish", self, "wipe_finish")
+	super._ready()
+	Wipe.connect("finish", Callable(self, "wipe_finish"))
 
 func wipe_finish():
 	if is_paused:
 		toggle_pause()
 
 func _input(event):
+	super._input(event)
 	if !is_sub and clock == 0 and Shared.is_in_game and !Wipe.is_wipe:
 		if event.is_action_pressed("ui_pause"):
 			toggle_pause()
 
 func _physics_process(delta):
+	super._physics_process(delta)
 	if clock != 0:
 		clock = max(0, clock - delta)
 		if clock == 0 and !is_paused:
@@ -51,7 +54,7 @@ func btn_no():
 	toggle_pause()
 
 func btn_yes():
-	.btn_yes()
+	super.btn_yes()
 	match cursor:
 		0:
 			toggle_pause()

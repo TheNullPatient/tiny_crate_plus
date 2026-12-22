@@ -1,13 +1,14 @@
-tool
+@tool
 extends Node2D
 
-export var bounds := Rect2(0, 0, 0, 0) setget _set_bounds
+@export var bounds := Rect2(0, 0, 0, 0): set = _set_bounds
 
 var cam
 var rect : Rect2
 var screen = Vector2(228, 128)
 
 func _ready():
+	if Engine.is_editor_hint(): return
 	rect = Rect2(-screen/2, screen)
 	
 	if (!Shared.is_level_select or get_parent().name == "Select") and is_instance_valid(Shared.cam):
@@ -25,9 +26,9 @@ func _set_bounds(arg):
 	bounds.position.y = abs(arg.position.y)
 	bounds.size.x = abs(arg.size.x)
 	bounds.size.y = abs(arg.size.y)
-	update()
+	queue_redraw()
 
 func _draw():
-	if Engine.editor_hint:
-		draw_rect(Rect2(-bounds.position.x - (screen.x/2), -bounds.position.y - (screen.y/2), screen.x + bounds.size.x + bounds.position.x, screen.y + bounds.size.y + bounds.position.y), Color.red, false)
-		draw_rect(rect, Color.yellow, false)
+	if Engine.is_editor_hint():
+		draw_rect(Rect2(-bounds.position.x - (screen.x/2), -bounds.position.y - (screen.y/2), screen.x + bounds.size.x + bounds.position.x, screen.y + bounds.size.y + bounds.position.y), Color.RED, false)
+		draw_rect(rect, Color.YELLOW, false)

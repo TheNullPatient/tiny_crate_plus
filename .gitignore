@@ -7,3 +7,6 @@
 silent_wolf_api_key.gd
 # Godot 4 cache
 .godot/
+
+# macOS
+.DS_Store

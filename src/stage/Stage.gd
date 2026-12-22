@@ -1,29 +1,29 @@
-tool
+@tool
 extends Node2D
 
-export var palette := -1 setget set_palette
-export var is_random := false
+@export var palette := -1: set = set_palette
+@export var is_random := false
 var palettes := [["c2c3c7", "5f574f", "008751", "ad0028"],
 ["c46874", "3d1c2f", "bd9400", "ad0028"],
 ["b2b2db", "39394f", "838700", "ab378a"],
 ["c2a782", "382e1f", "ab2c59", "4b6e2e"],
 ["66bd6a", "203021", "0a69f0", "a82d2d"],]
 
-export var color_solid := Color("c2c3c7") setget set_solid
-export var color_back := Color("5f574f") setget set_back
-export var color_grass := Color("008751") setget set_grass
-export var color_wood := Color("ad0028") setget set_wood
+@export var color_solid := Color("c2c3c7"): set = set_solid
+@export var color_back := Color("5f574f"): set = set_back
+@export var color_grass := Color("008751"): set = set_grass
+@export var color_wood := Color("ad0028"): set = set_wood
 
-onready var map_solid := get_node_or_null("SolidTileMap")
-onready var map_spike := get_node_or_null("SpikeTileMap")
-onready var map_detail := get_node_or_null("DetailTileMap")
-onready var map_obscure := get_node_or_null("ObscureMap")
+@onready var map_solid := get_node_or_null("SolidTileMap")
+@onready var map_spike := get_node_or_null("SpikeTileMap")
+@onready var map_detail := get_node_or_null("DetailTileMap")
+@onready var map_obscure := get_node_or_null("ObscureMap")
 
-export var color_path : NodePath = ""
-onready var color_node : CanvasItem = get_node_or_null(color_path)
+@export var color_path : NodePath = ""
+@onready var color_node : CanvasItem = get_node_or_null(color_path)
 
 func _ready():
-	if !Engine.editor_hint and is_random:
+	if !Engine.is_editor_hint() and is_random:
 		rnd(false)
 	
 	set_palette()
@@ -43,12 +43,12 @@ func rnd(is_act = true):
 func set_palette(arg := palette):
 	palette = arg
 	if palette > -1 and palette < palettes.size():
-		var p = PoolColorArray(palettes[palette])
-		set_solid(p[0])
-		set_back(p[1])
-		set_grass(p[2])
-		set_wood(p[3])
-		update()
+		var p = palettes[palette]
+		set_solid(Color(p[0]))
+		set_back(Color(p[1]))
+		set_grass(Color(p[2]))
+		set_wood(Color(p[3]))
+		queue_redraw()
 
 func set_solid(arg := color_solid):
 	color_solid = arg

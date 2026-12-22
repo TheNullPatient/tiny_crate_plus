@@ -1,20 +1,20 @@
 extends CanvasLayer
 
-onready var left := $Control/HBoxRight
-onready var top := $Control/HBoxTop
+@onready var left := $Control/HBoxRight
+@onready var top := $Control/HBoxTop
 
-onready var keys := [$Control/HBoxRight/C, $Control/HBoxRight/X]
-onready var buttons := [$Control/HBoxRight/C/Control/Button, $Control/HBoxRight/X/Control/Button]
+@onready var keys := [$Control/HBoxRight/C, $Control/HBoxRight/X]
+@onready var buttons := [$Control/HBoxRight/C/Control/Button, $Control/HBoxRight/X/Control/Button]
 
-onready var btns := $Control/DPad/Buttons.get_children()
-onready var actions := InputMap.get_actions()
+@onready var btns := $Control/DPad/Buttons.get_children()
+@onready var actions := InputMap.get_actions()
 
-export var is_stay := false
+@export var is_stay := false
 
 func _ready():
-	connect("visibility_changed", self, "vis")
+	connect("visibility_changed", Callable(self, "vis"))
 	
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 	vis()
 
 func _input(event):

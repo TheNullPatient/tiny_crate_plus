@@ -1,17 +1,16 @@
 extends Control
 
-onready var kids := get_children()
+@onready var kids := get_children()
 
 var clock := 0.0
 var frac := 0.0
 var smooth := 0.0
-export var time := 0.2
-export var distance := 5.0
-export var offset := 0.0
+@export var time := 0.2
+@export var distance := 5.0
+@export var offset := 0.0
 var time_scale = 1.0
-export var size := Vector2(136, 104)
 
-var to := PoolVector2Array([Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)])
+var to := PackedVector2Array([Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)])
 
 func _ready():
 	pass

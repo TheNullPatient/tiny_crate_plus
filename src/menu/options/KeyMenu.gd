@@ -1,23 +1,23 @@
 extends Menu
 
-var default_keys := {}
+var default_keys_dict := {}
 
-export var is_gamepad := false
+@export var is_gamepad := false
 
-export var popup_path : NodePath = ""
-onready var popup := get_node_or_null(popup_path)
+@export var popup_path : NodePath = ""
+@onready var popup := get_node_or_null(popup_path)
 var is_rebind := false
 
-export var row_path : NodePath = ""
-onready var row_dupe := get_node_or_null(row_path).duplicate()
-export var label_path : NodePath = ""
-onready var label_dupe := get_node_or_null(label_path).duplicate()
-export var header_path : NodePath = ""
-onready var header_node := get_node_or_null(header_path)
+@export var row_path : NodePath = ""
+@onready var row_dupe := get_node_or_null(row_path).duplicate()
+@export var label_path : NodePath = ""
+@onready var label_dupe := get_node_or_null(label_path).duplicate()
+@export var header_path : NodePath = ""
+@onready var header_node := get_node_or_null(header_path)
 
 var actions := []
 
-export var keys_action := {
+@export var keys_action := {
 "h_game" : "gameplay",
 "jump" : "jump",
 "action" : "lift",
@@ -42,6 +42,7 @@ export var keys_action := {
 signal refresh
 
 func _ready():
+	super._ready()
 	for i in [row_path, label_path]:
 		get_node(i).queue_free()
 	
@@ -88,7 +89,7 @@ func menu_input(event):
 			is_rebind = false
 			ui_keys()
 			popup.visible = false
-			get_tree().set_input_as_handled()
+			get_viewport().set_input_as_handled()
 	else:
 		var is_action = cursor < actions.size()
 		
@@ -137,7 +138,7 @@ func fill_row(row, action):
 
 func get_action_list_is_type(_action, _gamepad := is_gamepad):
 	var e = []
-	for i in InputMap.get_action_list(_action):
+	for i in InputMap.action_get_events(_action):
 		if Key.is_type(i, _gamepad):
 			e.append(i)
 	return e
@@ -177,16 +178,16 @@ func clear_action(_cursor := cursor):
 func default_keys():
 	# get default key binds
 	for i in InputMap.get_actions():
-		default_keys[i] = InputMap.get_action_list(i)
+		default_keys_dict[i] = InputMap.action_get_events(i)
 
 func reset_to_defaults():
 	for action in InputMap.get_actions():
-		for event in InputMap.get_action_list(action):
+		for event in InputMap.action_get_events(action):
 			if Key.is_type(event, is_gamepad):
 				InputMap.action_erase_event(action, event)
 	
-	for action in default_keys.keys():
-		for event in default_keys[action]:
+	for action in default_keys_dict.keys():
+		for event in default_keys_dict[action]:
 			if Key.is_type(event, is_gamepad):
 				InputMap.action_add_event(action, event)
 	

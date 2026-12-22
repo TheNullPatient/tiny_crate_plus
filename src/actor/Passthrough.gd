@@ -1,15 +1,16 @@
-tool
+@tool
 extends Actor
 class_name Passthrough
 
 var is_hit := false
 var is_done := false
 
-onready var node_sprite : Sprite = $Sprite
-onready var node_audio : AudioStreamPlayer2D = $Audio
+@onready var node_sprite : Sprite2D = $Sprite2D
+@onready var node_audio : AudioStreamPlayer2D = $Audio
 
 func _physics_process(delta):
-	if Engine.editor_hint: return
+	super._physics_process(delta)
+	if Engine.is_editor_hint(): return
 	
 	if is_done:
 		pass

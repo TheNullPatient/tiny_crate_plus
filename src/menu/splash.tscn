@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://media/image/harmony-monroe-white.png" type="Texture" id=1]
+[ext_resource path="res://media/image/harmony-monroe-white.png" type="Texture2D" id=1]
 [ext_resource path="res://src/stage/CamBounds.gd" type="Script" id=2]
 [ext_resource path="res://src/menu/splash.gd" type="Script" id=3]
-[ext_resource path="res://media/image/harmony-monroe-square-white.png" type="Texture" id=4]
+[ext_resource path="res://media/image/harmony-monroe-square-white.png" type="Texture2D" id=4]
 
 [node name="Splash" type="Node2D"]
 script = ExtResource( 3 )
@@ -20,11 +20,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Control" type="Control" parent="CanvasLayer/Center"]
-margin_right = 228.0
-margin_bottom = 128.0
-rect_min_size = Vector2( 228, 128 )
+offset_right = 228.0
+offset_bottom = 128.0
+custom_minimum_size = Vector2( 228, 128 )
 
-[node name="Logo" type="Sprite" parent="CanvasLayer/Center/Control"]
+[node name="Logo" type="Sprite2D" parent="CanvasLayer/Center/Control"]
 visible = false
 modulate = Color( 0, 0, 0, 1 )
 position = Vector2( 114, 64 )
@@ -43,16 +43,16 @@ texture = ExtResource( 4 )
 expand = true
 stretch_mode = 6
 
-[node name="ViewportContainer" type="ViewportContainer" parent="."]
-margin_left = -163.0
-margin_top = -120.0
-margin_right = -27.0
-margin_bottom = -24.0
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_left = -163.0
+offset_top = -120.0
+offset_right = -27.0
+offset_bottom = -24.0
 
-[node name="Viewport" type="Viewport" parent="ViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 size = Vector2( 136, 96 )
 handle_input_locally = false
 render_target_update_mode = 3
 
-[node name="Node2D" type="Node2D" parent="ViewportContainer/Viewport"]
+[node name="Node2D" type="Node2D" parent="SubViewportContainer/SubViewport"]
 position = Vector2( 68, 48 )

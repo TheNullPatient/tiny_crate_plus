@@ -1,18 +1,18 @@
 extends Node2D
 
-onready var cam : Camera2D = Shared.cam
-onready var cursor_node := $"%Cursor"
+@onready var cam : Camera2D = Shared.cam
+@onready var cursor_node := $"%Cursor"
 
-var cursor = 0
+var cursor := 0
 var current_map := "1-1"
 
-onready var screens_node := $"%MapLayer"
-onready var screen := $"%Screen"
-onready var overlay_node := $"%Overlay"
-onready var overlay_layer := $"%OverlayLayer"
+@onready var screens_node := $"%MapLayer"
+@onready var screen := $"%Screen"
+@onready var overlay_node := $"%Overlay"
+@onready var overlay_layer := $"%OverlayLayer"
 
-export var screen_dist = Vector2(5, 5)
-export var screen_size = Vector2(136, 96)
+@export var screen_dist = Vector2(5, 5)
+@export var screen_size = Vector2(136, 96)
 var screen_pos := []
 var screen_max := 1
 
@@ -25,22 +25,22 @@ var show_score := 0
 var last_refresh := {}
 var refresh_wait := 5.0
 
-onready var score_node := $"%Scores"
-onready var score_list := score_node.get_node("List")
-onready var score_row := score_node.get_node("Row")
-onready var score_hbox := score_node.get_node("HBoxContainer")
-onready var score_title := score_hbox.get_node("Title")
-onready var score_note := score_hbox.get_node("Note")
-onready var score_clock := score_hbox.get_node("Clock")
-onready var score_map := score_hbox.get_node("Map")
+@onready var score_node := $"%Scores"
+@onready var score_list := score_node.get_node("List")
+@onready var score_row := score_node.get_node("Row")
+@onready var score_hbox := score_node.get_node("HBoxContainer")
+@onready var score_title := score_hbox.get_node("Title")
+@onready var score_note := score_hbox.get_node("Note")
+@onready var score_clock := score_hbox.get_node("Clock")
+@onready var score_map := score_hbox.get_node("Map")
 
 var is_screening := false
 var screen_list := []
-export var timeout_mod := 1.0
+@export var timeout_mod := 1.0
 var screen_time := 0.0
 
-export var color_gem := Color("ffec27")
-export var color_new := Color("83769c")
+@export var color_gem := Color("ffec27")
+@export var color_new := Color("83769c")
 
 var map_lock := {}
 var map_list := []
@@ -52,8 +52,8 @@ var is_faster_note = false
 
 var blink_label
 
-export var blink_on := 0.3
-export var blink_off := 0.2
+@export var blink_on := 0.3
+@export var blink_off := 0.2
 var blink_clock := 0.0
 var blink_count = 10
 
@@ -64,13 +64,13 @@ var lockdict= {0:["1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"],
 24: ['5-1', '5-2', '5-3', '5-4'],
 30: ['win']}
 
-onready var actors = [[Vector2.ZERO, Vector2.ZERO, $"%Player"], [Vector2.ZERO, Vector2.ZERO, $"%Exit"]]
+@onready var actors = [[Vector2.ZERO, Vector2.ZERO, $"%Player"], [Vector2.ZERO, Vector2.ZERO, $"%Exit"]]
 var actor_lerp := 0.1
 var actor_jump := 0.5
 
 func _ready():
 	Shared.load_save()
-	$"%Center".connect("item_rect_changed", self, "item_rect")
+	$"%Center".connect("item_rect_changed", Callable(self, "item_rect"))
 	item_rect()
 	
 	screen = screen.duplicate()
@@ -117,7 +117,7 @@ func _ready():
 	scroll(Shared.map_select)
 	cam.set_pos(cam.pos_target)
 	
-	screen_list.sort_custom(self, "sort_list")
+	screen_list.sort_custom(Callable(self, "sort_list"))
 	is_screening = true
 	
 	show_scoreboard()
@@ -165,7 +165,7 @@ func _input(event):
 func _physics_process(delta):
 	# move actors
 	for i in actors:
-		i[0] = i[0].linear_interpolate(i[1], clamp(actor_lerp, 0, 1))
+		i[0] = i[0].lerp(i[1], clamp(actor_lerp, 0, 1))
 		if i[0].distance_to(i[1]) < actor_jump:
 			i[0] = i[1]
 		i[2].position = i[0].round()
@@ -181,14 +181,14 @@ func _physics_process(delta):
 		if blink_clock < -blink_off:
 			blink_clock = blink_on
 			blink_count -= 1
-		blink_label.modulate = [Color.transparent, Color.white][int(blink_clock > 0.0)]
+		blink_label.modulate = [Color.TRANSPARENT, Color.WHITE][int(blink_clock > 0.0)]
 	
 	# make screens
 	if is_screening:
-		var ticks : float = OS.get_ticks_msec()
+		var ticks : float = Time.get_ticks_msec()
 		screen_time += delta
 		
-		while OS.get_ticks_msec() < ticks + (delta * timeout_mod):
+		while Time.get_ticks_msec() < ticks + (delta * timeout_mod):
 			if screen_list.size() > 0:
 				make_screen(screen_list.pop_front())
 			else:
@@ -197,8 +197,8 @@ func _physics_process(delta):
 				break
 
 func item_rect():
-	print($"%Center".rect_size)
-	$"%Center".rect_position.x = posmod($"%Center".rect_size.x, 2)
+	print($"%Center".size)
+	$"%Center".position.x = posmod($"%Center".size.x, 2)
 
 func make_screen(i := 0):
 	var new = screen.duplicate()
@@ -209,7 +209,7 @@ func make_screen(i := 0):
 	var is_locked = Shared.count_gems < map_lock[map_name]
 	
 	new.position = screen_pos[i]
-	new_overlay.rect_position = screen_pos[i]
+	new_overlay.position = screen_pos[i]
 	
 	new_overlay.get_node("HBox/Label").text = (str(map_lock[map_name]) + " to unlock") if is_locked else map_name
 	new_overlay.get_node("HBox/Gem").visible = is_locked
@@ -228,7 +228,7 @@ func make_screen(i := 0):
 	gem.visible = !is_locked
 	var has_time = s.has("time")
 	
-	gem.get_node("Sprite").modulate = color_gem if has_time else color_new
+	gem.get_node("Sprite2D").modulate = color_gem if has_time else color_new
 	var gem_label = gem.get_node("Label")
 	gem_label.visible = has_time
 	if has_time:
@@ -245,7 +245,7 @@ func make_screen(i := 0):
 		Audio.play("menu_bell", 0.5, 1.0)
 	
 	var dict = Shared.map_dict[map_name]
-	new.get_node("Sprite").region_rect = Rect2(screen_size * Vector2(dict[0], dict[1]), screen_size)
+	new.get_node("Sprite2D").region_rect = Rect2(screen_size * Vector2(dict[0], dict[1]), screen_size)
 	
 	screens_node.add_child(new)
 	overlay_layer.add_child(new_overlay)
@@ -260,8 +260,8 @@ func scroll(arg := cursor):
 	if overlays[cursor]: overlays[cursor].visible = !score_node.visible
 	
 	var sp = screen_pos[cursor]
-	cursor_node.rect_position = sp
-	score_node.rect_position = sp + Vector2(1, 1)
+	cursor_node.position = sp
+	score_node.position = sp + Vector2(1, 1)
 	var half = sp + (screen_size * 0.5)
 	cam.pos_target = half
 	refresh_score()
@@ -284,7 +284,7 @@ func show_scoreboard(arg := show_score):
 	if overlays[cursor]: overlays[cursor].visible = !score_node.visible
 	refresh_score()
 
-func refresh_score(var map_name : String = current_map):
+func refresh_score(map_name : String = current_map):
 	if show_score == 0: return
 	if show_score == 2: map_name += "-note"
 	
@@ -317,7 +317,7 @@ func write_score():
 	var row = 0
 	var my_row = -1
 	
-	array.sort_custom(self, "sort_scores")
+	array.sort_custom(Callable(self, "sort_scores"))
 	
 	for i in array:
 		t += Shared.time_to_string(i[0]) + " " + i[1] + "\n"
@@ -328,7 +328,7 @@ func write_score():
 		row += 1
 	
 	score_row.visible = my_row > -1
-	score_row.rect_position.y = (score_list.rect_position.y - 2) + (my_row * 8)
+	score_row.position.y = (score_list.position.y - 2) + (my_row * 8)
 	
 	if t == "":
 		t = "NO DATA !"

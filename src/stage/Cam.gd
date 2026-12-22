@@ -3,8 +3,8 @@ extends Camera2D
 var node_target : Node2D
 var pos_target := Vector2.ZERO
 var pos_target_offset := Vector2.ZERO
-export var lerp_step := 0.1
-export var lerp_jump := 0.5
+@export var lerp_step := 0.1
+@export var lerp_jump := 0.5
 var lerp_pos := Vector2.ZERO
 
 var bounds_upper := Vector2.ZERO
@@ -19,7 +19,7 @@ func set_pos(arg : Vector2 = position):
 func _ready():
 	set_pos()
 	
-	Wipe.connect("finish", self, "wipe_finish")
+	Wipe.connect("finish", Callable(self, "wipe_finish"))
 
 func wipe_finish():
 	node_target = null
@@ -32,7 +32,7 @@ func _physics_process(delta):
 	pos_target.y = clamp(pos_target.y, bounds_upper.y, bounds_lower.y)
 	
 	# smoothing
-	lerp_pos = lerp_pos.linear_interpolate(pos_target, clamp(lerp_step, 0, 1))
+	lerp_pos = lerp_pos.lerp(pos_target, clamp(lerp_step, 0, 1))
 	if lerp_pos.distance_to(pos_target) < lerp_jump:
 		lerp_pos = pos_target
 	position = lerp_pos.round()

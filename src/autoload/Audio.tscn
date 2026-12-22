@@ -17,7 +17,7 @@
 [ext_resource path="res://media/audio/sfx/sfx20.wav" type="AudioStream" id=15]
 
 [node name="Audio" type="Node"]
-pause_mode = 2
+process_mode = 3
 script = ExtResource( 6 )
 
 [node name="Menu" type="Node" parent="."]

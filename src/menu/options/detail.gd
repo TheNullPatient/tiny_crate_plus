@@ -1,10 +1,10 @@
 extends CanvasItem
 
-onready var label := $Label2
-var text = ["full", "dark", "none"]
+@onready var label := $Label2
+var text_labels = ["full", "dark", "none"]
 
 func _ready():
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 	text()
 
 func scroll(arg := 1):

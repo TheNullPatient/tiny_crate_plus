@@ -1,6 +1,6 @@
 extends Node
 
-export var is_refresh := false setget set_refresh
+@export var is_refresh := false: set = set_refresh
 
 var dict = {}
 
@@ -12,7 +12,7 @@ func play(arg = "menu_scroll", from := 1.0, to := -1.0, pos := 0.0):
 		arg = dict[arg]
 	
 	if is_instance_valid(arg) and (arg is AudioStreamPlayer or arg is AudioStreamPlayer2D):
-		arg.pitch_scale = from if to < 0 else rand_range(from, to)
+		arg.pitch_scale = from if to < 0 else randf_range(from, to)
 		arg.play(pos)
 
 

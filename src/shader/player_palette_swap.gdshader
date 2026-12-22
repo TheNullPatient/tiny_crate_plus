@@ -1,16 +1,16 @@
 shader_type canvas_item;
 
-uniform vec4 hat : hint_color = vec4(0.0);
-uniform vec4 eye : hint_color = vec4(0.0);
-uniform vec4 skin : hint_color = vec4(0.0);
-uniform vec4 suit : hint_color = vec4(0.0);
-uniform vec4 shoe : hint_color = vec4(0.0);
+uniform vec4 hat : source_color = vec4(0.0);
+uniform vec4 eye : source_color = vec4(0.0);
+uniform vec4 skin : source_color = vec4(0.0);
+uniform vec4 suit : source_color = vec4(0.0);
+uniform vec4 shoe : source_color = vec4(0.0);
 
-uniform vec4 hat_swap : hint_color = vec4(0.0);
-uniform vec4 eye_swap : hint_color = vec4(0.0);
-uniform vec4 skin_swap : hint_color = vec4(0.0);
-uniform vec4 suit_swap : hint_color = vec4(0.0);
-uniform vec4 shoe_swap : hint_color = vec4(0.0);
+uniform vec4 hat_swap : source_color = vec4(0.0);
+uniform vec4 eye_swap : source_color = vec4(0.0);
+uniform vec4 skin_swap : source_color = vec4(0.0);
+uniform vec4 suit_swap : source_color = vec4(0.0);
+uniform vec4 shoe_swap : source_color = vec4(0.0);
 
 
 void fragment(){

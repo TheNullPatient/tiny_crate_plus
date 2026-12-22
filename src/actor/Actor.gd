@@ -1,23 +1,23 @@
-tool
+@tool
 extends Node2D
 class_name Actor
 
 # hitbox
-export var hitbox_x := 8 setget _set_hit_x
-export var hitbox_y := 8 setget _set_hit_y
+@export var hitbox_x := 8: set = _set_hit_x
+@export var hitbox_y := 8: set = _set_hit_y
 
 # speed
 var speed := Vector2.ZERO
-export var gravity := 0.2
+@export var gravity := 0.2
 var term_vel := 16
 var remainder := Vector2.ZERO
 
 # movement and collision
-export var tag := "actor"
-export var is_solid := false
-export var is_moving := false
-export var is_colliding := false
-export var is_using_gravity := false
+@export var tag := "actor"
+@export var is_solid := false
+@export var is_moving := false
+@export var is_colliding := false
+@export var is_using_gravity := false
 
 # has moved
 var has_moved_x := false
@@ -38,25 +38,25 @@ var time_since_floor := 0
 # ignore this actor's solidity
 var ignore_actor : Actor
 
-export var is_select_process := false
-export var is_obscure := false
+@export var is_select_process := false
+@export var is_obscure := false
 
 func _enter_tree():
-	if Engine.editor_hint: return
+	if Engine.is_editor_hint(): return
 	Shared.actors.append(self)
 
 func _exit_tree():
-	if Engine.editor_hint: return
+	if Engine.is_editor_hint(): return
 	Shared.actors.erase(self)
 
 func _ready():
 	position = position.floor()
 	
-	if Engine.editor_hint or (Shared.is_level_select and !is_select_process):
+	if Engine.is_editor_hint() or (Shared.is_level_select and !is_select_process):
 		set_physics_process(false)
 
 func _physics_process(delta):
-	if Engine.editor_hint:
+	if Engine.is_editor_hint():
 		return
 	
 	if is_moving:
@@ -70,18 +70,18 @@ func _physics_process(delta):
 	if is_obscure and is_instance_valid(Shared.map_obscure):
 		modulate.a = lerp(1.0, 0.0, Shared.map_obscure.frac)
 
-# update() the _draw() when hitbox values are changed (in the editor)
+# queue_redraw() the _draw() when hitbox values are changed (in the editor)
 func _set_hit_x(value):
 	hitbox_x = value
-	update()
+	queue_redraw()
 
 func _set_hit_y(value):
 	hitbox_y = value
-	update()
+	queue_redraw()
 
 # draw hitbox in editor
 func _draw():
-	if Engine.editor_hint:
+	if Engine.is_editor_hint():
 		draw_rect(Rect2(0, 0, hitbox_x, hitbox_y), Color(1, 0, 0.75, 0.5))
 
 # axis aligned bounding box
@@ -206,17 +206,17 @@ func wiggle_y(step):
 
 # check area for solid tiles
 func is_area_solid_tile(x1, y1, width, height):
-	var w2m = Shared.map_solid.world_to_map(Vector2(x1, y1))
-	var cell = Shared.map_solid.cell_size.x
+	var w2m = Shared.map_solid.local_to_map(Vector2(x1, y1))
+	var cell = Shared.map_solid.tile_set.tile_size.x
 	
 	# check more than four points if hitbox is longer than 8 pixels
 	var points = max(2, (width / cell) + 1)
 	for ix in points:
 		for iy in points:
-			var check = Vector2(w2m.x + ix, w2m.y + iy)
-			if Shared.map_solid.get_cellv(check) != -1:
-				check *= cell
-				if aabb(x1, y1, width, height, check.x, check.y, cell, cell):
+			var check = w2m + Vector2i(ix, iy)
+			if Shared.map_solid.get_cell_source_id(0, check) != -1:
+				var check_pos = Vector2(check * cell)
+				if aabb(x1, y1, width, height, check_pos.x, check_pos.y, cell, cell):
 					return true
 	return false
 

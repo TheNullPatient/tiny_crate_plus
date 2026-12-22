@@ -1,27 +1,29 @@
-tool
+@tool
 extends Actor
 
-onready var sprite := $Sprite
+@onready var sprite := $Sprite2D
 
 var bounce := 0.0
 
 var explosion := preload("res://src/fx/Explosion.tscn")
 
-export var palette : PoolColorArray
+@export var palette : PackedColorArray
 
 func _ready():
+	super._ready()
 	if Shared.is_level_select:
 		visible = false
 		queue_free()
 		return
 	
-	if Engine.editor_hint: return
+	if Engine.is_editor_hint(): return
 	
 	var col = randi() % (palette.size())
 	modulate = palette[col]
 
 func _physics_process(delta):
-	if Engine.editor_hint or Shared.is_level_select: return
+	super._physics_process(delta)
+	if Engine.is_editor_hint() or Shared.is_level_select: return
 	
 	bounce += delta * 2.5
 	sprite.offset.y = sin(bounce) * 1.5
@@ -30,7 +32,7 @@ func _physics_process(delta):
 		collect()
 
 func collect():
-	var e = explosion.instance()
+	var e = explosion.instantiate()
 	e.position = center()
 	get_parent().add_child(e)
 	

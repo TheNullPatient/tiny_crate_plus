@@ -1,19 +1,19 @@
 extends Node2D
 
-export var is_build_sheet := false
+@export var is_build_sheet := false
 
-onready var color_rect := $CanvasLayer/ColorRect
-onready var logo := $CanvasLayer/Center/Control/Logo
+@onready var color_rect := $CanvasLayer/ColorRect
+@onready var logo := $CanvasLayer/Center/Control/Logo
 
-onready var viewport := $ViewportContainer/Viewport
-onready var view_node := $ViewportContainer/Viewport/Node2D
+@onready var viewport := $SubViewportContainer/SubViewport
+@onready var view_node := $SubViewportContainer/SubViewport/Node2D
 
 func _ready():
 	if is_build_sheet:
-		color_rect.modulate = Color.black
-		logo.modulate = Color.white
+		color_rect.modulate = Color.BLACK
+		logo.modulate = Color.WHITE
 	
-		yield(get_tree(), "idle_frame")
+		await get_tree().process_frame
 		
 		Shared.is_level_select = true
 		Shared.map_dict = {}
@@ -32,7 +32,7 @@ func _ready():
 			Shared.map_dict[s] = [dx,dy,0,0,0,0,0,0]
 			var dict = Shared.map_dict[s]
 			
-			var inst = load(Shared.map_dir + s + ".tscn").instance()
+			var inst = load(Shared.map_dir + s + ".tscn").instantiate()
 			
 			for c in view_node.get_children():
 				c.queue_free()
@@ -55,7 +55,7 @@ func _ready():
 					dict[4] = int(e.position.x - cb.position.x)
 					dict[5] = int(e.position.y - cb.position.y)
 				
-			yield(get_tree(), "idle_frame")
+			await get_tree().process_frame
 			
 			var image = viewport.get_texture().get_data()
 			image.flip_y()
@@ -66,16 +66,16 @@ func _ready():
 		var sd := SaveDict.new()
 		sd.dict = Shared.map_dict
 		
-		ResourceSaver.save("res://src/stage/sheet.tres", sd)
+		ResourceSaver.save(sd, "res://src/stage/sheet.tres")
 		
-		yield(get_tree(), "idle_frame")
+		await get_tree().process_frame
 	
-	color_rect.modulate = Color.white
-	logo.modulate = Color.black
+	color_rect.modulate = Color.WHITE
+	logo.modulate = Color.BLACK
 	Music.play()
 	Audio.play("menu_bell")
 	
-	yield(get_tree().create_timer(1.5), "timeout")
+	await get_tree().create_timer(1.5).timeout
 	
 	Shared.wipe_scene(Shared.main_menu_path)
 	

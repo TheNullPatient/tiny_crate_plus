@@ -1,14 +1,14 @@
 extends CanvasItem
 
-export var bus := 1
+@export var bus := 1
 
-onready var arrows := [$Arrow/Sprite, $Arrow2/Sprite]
-onready var audio := $AudioStreamPlayer
-onready var meter := $Meter.get_children()
-onready var label := $Label
+@onready var arrows := [$Arrow/Sprite2D, $Arrow2/Sprite2D]
+@onready var audio := $AudioStreamPlayer
+@onready var meter := $Meter.get_children()
+@onready var label := $Label
 
-export var col_on := Color("00e436")
-export var col_off := Color("ff004d")
+@export var col_on := Color("00e436")
+@export var col_off := Color("ff004d")
 
 func _ready():
 	set_color()
@@ -26,7 +26,7 @@ func deselect():
 func scroll(arg = 1):
 	Shared.set_bus_volume(bus, Shared.bus_volume[bus] + arg)
 	set_color()
-	audio.pitch_scale = 1 + rand_range(-0.2, 0.2)
+	audio.pitch_scale = 1 + randf_range(-0.2, 0.2)
 	audio.play()
 
 func set_color():
