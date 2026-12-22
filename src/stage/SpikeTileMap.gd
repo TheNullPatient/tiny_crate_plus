@@ -1,9 +1,10 @@
 extends TileMap
 
 var scene_spike = preload("res://src/actor/Spike.tscn")
+var is_editor_preview := false
 
 func _ready():
-	if !Shared.is_level_select:
+	if !Shared.is_level_select and !is_editor_preview:
 		for pos in get_used_cells(0):
 			var cell = tile_set.tile_size.x
 			var inst = scene_spike.instantiate()

@@ -514,6 +514,37 @@ theme_override_fonts/font = SubResource( 3 )
 text = "credit"
 uppercase = true
 
+[node name="Item4" type="HBoxContainer" parent="Control/Main"]
+offset_left = 7.0
+offset_top = 64.0
+offset_right = 65.0
+offset_bottom = 76.0
+custom_minimum_size = Vector2( 0, 12 )
+size_flags_horizontal = 4
+theme_override_constants/separation = 2
+
+[node name="Image" type="Control" parent="Control/Main/Item4"]
+offset_right = 8.0
+offset_bottom = 12.0
+custom_minimum_size = Vector2( 8, 8 )
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Main/Item4/Image"]
+position = Vector2( 0, 2 )
+texture = ExtResource( 16 )
+centered = false
+hframes = 4
+vframes = 4
+frame = 3
+
+[node name="Label" type="Label" parent="Control/Main/Item4"]
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 10.0
+theme_override_fonts/font = SubResource( 3 )
+text = "editor"
+uppercase = true
+
 [node name="Quit" type="VBoxContainer" parent="Control"]
 visible = false
 offset_top = 32.0

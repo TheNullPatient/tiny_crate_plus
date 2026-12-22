@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var actions := InputMap.get_actions()
 
 @export var is_stay := false
+var is_disabled := false
 
 func _ready():
 	connect("visibility_changed", Callable(self, "vis"))
@@ -18,6 +19,8 @@ func _ready():
 	vis()
 
 func _input(event):
+	if is_disabled:
+		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		visible = true
 	elif event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:

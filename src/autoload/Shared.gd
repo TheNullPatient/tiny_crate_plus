@@ -14,6 +14,7 @@ var is_quit := false
 var is_level_select := false
 var is_in_game := false
 var is_creator := false
+var is_editor_test := false
 var is_gamepad := false
 signal signal_gamepad
 
@@ -23,6 +24,10 @@ var level_select_path := "res://src/menu/select.tscn"
 var credits_path := "res://src/menu/credits.tscn"
 var splash_path := "res://src/menu/splash.tscn"
 var creator_path := "res://src/menu/Creator.tscn"
+var editor_path := "res://src/editor/LevelEditor.tscn"
+var editor_play_path := "res://src/editor/LevelPlay.tscn"
+var editor_level_data = null
+var editor_level_dirty := false
 var scene_path := level_select_path
 var scene_last := scene_path
 
@@ -130,10 +135,10 @@ func _physics_process(delta):
 		auto_save_clock = 0
 	
 	
-	if is_level_select or is_in_game or is_creator:
+	if is_level_select or (is_in_game and !is_editor_test) or is_creator:
 		save_clock += 1
 	
-	if is_in_game:
+	if is_in_game and !is_editor_test:
 		# map time
 		if !Pause.is_paused:
 			map_frame += 1
@@ -191,10 +196,16 @@ func change_map():
 	
 	is_win = false
 	is_save = false
+	is_editor_test = scene_path == editor_play_path
 	is_level_select = scene_path == level_select_path
 	is_creator = scene_path == creator_path
-	is_in_game = scene_path.begins_with(map_dir)
-	map_name = "" if !is_in_game else scene_path.split("/")[-1].trim_suffix(".tscn")
+	is_in_game = scene_path.begins_with(map_dir) or is_editor_test
+	if !is_in_game:
+		map_name = ""
+	elif is_editor_test:
+		map_name = str(editor_level_data.get("name", "custom")) if editor_level_data is Dictionary else "custom"
+	else:
+		map_name = scene_path.split("/")[-1].trim_suffix(".tscn")
 	map_frame = 0
 	replay = {"frames" : 0, "x" : [], "y" : [], "sprite" : []}
 	
@@ -204,6 +215,8 @@ func change_map():
 	UI.map.visible = is_level_select
 	UI.keys(false, false, false, false, false)
 	UI.labels("pick", "erase" if scene_path == creator_path else "back", "score" if is_level_select else "pause")
+	TouchScreen.is_disabled = scene_path == editor_path
+	TouchScreen.visible = !TouchScreen.is_disabled
 	TouchScreen.set_game(is_in_game)
 	
 	if !is_level_select:
@@ -232,6 +245,10 @@ func change_map():
 		TouchScreen.show_keys()
 	elif scene_path == creator_path:
 		UI.keys(false, false, true, true, true, true)
+	elif scene_path == editor_path:
+		UI.keys(false, false)
+		UI.stats.visible = false
+		TouchScreen.show_keys(false, false, false, false, false)
 
 func setup_ghosts():
 	replaying = []
@@ -531,6 +548,9 @@ func unlock():
 	print("unlock")
 
 func win():
+	if is_editor_test:
+		wipe_scene(editor_path)
+		return
 	is_win = true
 	is_save = true
 	

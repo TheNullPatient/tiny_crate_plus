@@ -260,7 +260,8 @@ func remove_player():
 
 func death():
 	print(name + " died")
-	Shared.die()
+	if !Shared.is_editor_test:
+		Shared.die()
 	
 	# explosion
 	var inst = scene_explosion.instantiate()
@@ -271,7 +272,10 @@ func death():
 	# reset scene
 	remove_player()
 	var wait := 0.5
-	Shared.wipe_scene(Shared.scene_path, wait)
+	if Shared.is_editor_test:
+		Shared.wipe_scene(Shared.editor_path, wait)
+	else:
+		Shared.wipe_scene(Shared.scene_path, wait)
 	Pause.clock = wait
 
 func win():
