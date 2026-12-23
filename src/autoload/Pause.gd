@@ -66,7 +66,7 @@ func btn_yes():
 		3:
 			open_sub(OptionsMenu)
 		4:
-			Shared.wipe_scene(Shared.editor_path if Shared.is_editor_test else Shared.level_select_path)
+			Shared.wipe_scene(Shared.level_select_path)
 			Audio.play("menu_exit", 0.9, 1.1)
 
 func btn_x(arg := 0):

@@ -206,6 +206,8 @@ func wiggle_y(step):
 
 # check area for solid tiles
 func is_area_solid_tile(x1, y1, width, height):
+	if Shared.map_solid == null:
+		return false
 	var w2m = Shared.map_solid.local_to_map(Vector2(x1, y1))
 	var cell = Shared.map_solid.tile_set.tile_size.x
 	

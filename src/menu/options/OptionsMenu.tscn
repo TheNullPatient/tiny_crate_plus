@@ -79,6 +79,7 @@ theme_override_constants/shadow_outline_size = 1
 theme_override_fonts/font = SubResource( 4 )
 text = "OPTIONS"
 align = 1
+theme_override_font_sizes/font_size = 32
 
 [node name="Keyboard" type="HBoxContainer" parent="Center/Control/MenuItems"]
 offset_top = 18.0

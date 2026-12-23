@@ -18,7 +18,7 @@ extends Menu
 @onready var demo_player_mat : ShaderMaterial = get_node(demo_player_path).sprite_mat
 
 var menu_items := []
-var main_items := ["play", "options", "credits", "editor"]
+var main_items := ["play", "options", "credits"]
 var quit_items := ["yes", "no"]
 var slot_items := ["slot", "slot", "slot"]
 var open_items := ["load", "creator", "erase"]
@@ -123,9 +123,6 @@ func menu_select(tag : String = menu_items[clamp(cursor, 0, menu_items.size() - 
 			switch_menu("slot")
 		"creator":
 			Shared.wipe_scene(Shared.creator_path)
-			Audio.play("menu_play", 0.9, 1.1)
-		"editor":
-			Shared.wipe_scene(Shared.editor_path)
 			Audio.play("menu_play", 0.9, 1.1)
 		"options":
 			open_sub(OptionsMenu)
