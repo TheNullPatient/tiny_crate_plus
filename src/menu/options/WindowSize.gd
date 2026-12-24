@@ -15,6 +15,7 @@ func scroll(arg = 1):
 	cursor = clamp(cursor + arg, 1, 32)
 	get_window().size = Shared.view_size * cursor
 	Shared.set_window_option()
+	size_changed()
 	Audio.play("menu_scroll2", 0.7, 1.4)
 
 func size_changed():
