@@ -395,8 +395,9 @@ func _test_menus():
 	_check(outline_shader is Shader, "outline shader loads")
 	if outline_shader is Shader:
 		var shader_code: String = outline_shader.code
-		_check(shader_code.contains("vec4 tint = COLOR;"), "outline shader reads CanvasItem tint/modulate")
-		_check(shader_code.contains("* tint"), "outline shader preserves CanvasItem tint/modulate")
+		_check(shader_code.contains("varying vec4 tint;"), "outline shader declares tint varying")
+		_check(shader_code.contains("void vertex()") and shader_code.contains("tint = COLOR;"), "outline shader passes vertex modulate tint to fragment")
+		_check(shader_code.contains("mix(color, line_color, outline - color.a) * tint"), "outline shader applies tint after mixing the outline")
 
 	Shared.actors.clear()
 
