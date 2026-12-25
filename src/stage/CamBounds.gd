@@ -17,7 +17,13 @@ func _ready():
 		cam.bounds_lower = bounds.size + position
 		
 		cam.set_pos(global_position)
-		cam.zoom = scale
+		# Godot 4 inverted Camera2D.zoom compared to Godot 3: values above 1
+		# zoom in, while the scenes still express zoom as Node2D scale (< 1
+		# meant zoomed in on Godot 3). Convert so Creator's 0.5 scale stays 2x.
+		cam.zoom = Vector2(
+			1.0 / scale.x if not is_zero_approx(scale.x) else 1.0,
+			1.0 / scale.y if not is_zero_approx(scale.y) else 1.0
+		)
 		
 		print("CamBounds upper: ", cam.bounds_upper, " lower: ", cam.bounds_lower)
 

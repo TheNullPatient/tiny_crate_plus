@@ -15,6 +15,10 @@ The `TileMap` nodes have been converted to `TileMapLayer`, with the shared tiles
 HOME="$(mktemp -d)" godot --headless --path . res://tests/test_runner.tscn
 ```
 
+### Design notes (Russian)
+- [Mechanics and campaign content audit](docs/mechanics_and_content_audit.md)
+- [Level editor UX and architecture proposal](docs/level_editor_design.md)
+
 ## License
 This is free and unencumbered software! See [UNLICENSE](UNLICENSE) for more information.
 

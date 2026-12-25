@@ -160,3 +160,5 @@ HOME="$(mktemp -d)" godot --headless --path . res://tests/test_runner.tscn
 - Старые сохранения `keys.tres` из Godot 3 автоматически мигрируются в `Shared.load_keys()` (scancode → keycode, joypad button mapping).
 - В GDScript 4 подклассы `Menu`/`Actor` больше не вызывают родительские `_ready`/`_physics_process`/`_input` автоматически — добавлены явные `super.*()`.
 - Редактор уровней и Plus-допы временно убраны из проекта — приоритет на стабильность и точное совпадение с оригиналом.
+- Аудит механик и контента: `docs/mechanics_and_content_audit.md`.
+- Черновик UX/архитектуры нового редактора: `docs/level_editor_design.md` (код ещё не менялся).

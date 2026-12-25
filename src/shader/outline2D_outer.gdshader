@@ -16,6 +16,9 @@ void fragment() {
 	outline += texture(TEXTURE, UV + vec2(size.x, -size.y)).a;
 	outline = min(outline, 1.0);
 	
+	// Godot 4 does not apply CanvasItem modulate to a custom COLOR automatically.
+	// Godot 3 did, so multiply the result by the vertex tint to keep the same look.
+	vec4 tint = COLOR;
 	vec4 color = texture(TEXTURE, UV);
-	COLOR = mix(color, line_color, outline - color.a);
+	COLOR = mix(color, line_color, outline - color.a) * tint;
 }

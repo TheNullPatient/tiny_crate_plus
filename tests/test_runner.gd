@@ -367,6 +367,7 @@ func _test_menus():
 		_check(packed != null, "menu scene loads: " + path)
 		if packed == null:
 			continue
+		Shared.is_level_select = path.ends_with("select.tscn")
 		var inst = packed.instantiate()
 		add_child(inst)
 		await get_tree().process_frame
@@ -378,10 +379,24 @@ func _test_menus():
 		elif path.ends_with("Creator.tscn"):
 			_check(inst.get_node_or_null("Stage/SolidTileMap") is TileMapLayer, "Creator preview uses TileMapLayer")
 			_check(inst.get_node_or_null("Stage/DetailTileMap") is TileMapLayer, "Creator detail preview uses TileMapLayer")
+			# Creator scene scales CamBounds to 0.5; Godot 4 zoom is inverted
+			# compared to Godot 3, so this must become 2x zoom-in.
+			_check(Shared.cam.zoom.is_equal_approx(Vector2(2, 2)), "Creator camera zoom matches Godot 3 0.5 scale (2x zoom-in)")
 		elif path.ends_with("select.tscn"):
 			_check(inst.get_node_or_null("MapLayer") != null, "select map layer exists")
+			var gem_sprite = inst.overlay_node.get_node_or_null("Gem/Sprite2D")
+			_check(gem_sprite != null and gem_sprite.material is ShaderMaterial, "select completion gem uses outline shader material")
 		inst.queue_free()
 		await get_tree().process_frame
+
+	Shared.is_level_select = true
+	Shared.cam.zoom = Vector2.ONE
+	var outline_shader = load("res://src/shader/outline2D_outer.gdshader")
+	_check(outline_shader is Shader, "outline shader loads")
+	if outline_shader is Shader:
+		var shader_code: String = outline_shader.code
+		_check(shader_code.contains("vec4 tint = COLOR;"), "outline shader reads CanvasItem tint/modulate")
+		_check(shader_code.contains("* tint"), "outline shader preserves CanvasItem tint/modulate")
 
 	Shared.actors.clear()
 
