@@ -216,7 +216,7 @@ func is_area_solid_tile(x1, y1, width, height):
 	for ix in points:
 		for iy in points:
 			var check = w2m + Vector2i(ix, iy)
-			if Shared.map_solid.get_cell_source_id(0, check) != -1:
+			if Shared.map_solid.get_cell_source_id(check) != -1:
 				var check_pos = Vector2(check * cell)
 				if aabb(x1, y1, width, height, check_pos.x, check_pos.y, cell, cell):
 					return true

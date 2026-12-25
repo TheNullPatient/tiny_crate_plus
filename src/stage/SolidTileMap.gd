@@ -1,11 +1,13 @@
 @tool
-extends TileMap
+extends TileMapLayer
 
 @export var tile_color := Color("c2c3c7"): set = set_tile_color
+var _palette_ready := false
 
 func _ready():
+	tile_set = tile_set.duplicate(true)
+	_palette_ready = true
 	if Engine.is_editor_hint(): return
-	tile_set = tile_set.duplicate()
 	
 	Shared.map_solid = self
 	
@@ -18,7 +20,7 @@ func set_tile_color(arg := tile_color):
 	
 
 func _set_source_modulate(source_id: int, color: Color):
-	if tile_set == null: return
+	if !_palette_ready or tile_set == null: return
 	var source = tile_set.get_source(source_id)
 	if !(source is TileSetAtlasSource): return
 	var src: TileSetAtlasSource = source

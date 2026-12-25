@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/stage/SolidTileMap.tscn" type="PackedScene" id=1]
 
@@ -22,183 +22,6 @@
 
 [ext_resource path="res://src/actor/Note.tscn" type="PackedScene" id=11]
 
-[ext_resource path="res://media/image/crate_tiles.png" type="Texture2D" id=12]
-
-[ext_resource path="res://media/image/8pixel.png" type="Texture2D" id=13]
-
-[ext_resource path="res://media/image/solid_bricks.png" type="Texture2D" id=14]
-
-[ext_resource path="res://media/image/bricks.png" type="Texture2D" id=15]
-
-[sub_resource type="TileSetAtlasSource" id=4]
-texture = ExtResource( 14 )
-texture_region_size = Vector2i(8, 8)
-0:0/next_alternative_id = 2
-0:0/0 = 0
-0:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-0:0/1 = 1
-0:0/1/flip_h = true
-0:0/1/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-1:0/next_alternative_id = 2
-1:0/0 = 0
-1:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-1:0/1 = 1
-1:0/1/flip_h = true
-1:0/1/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-
-[sub_resource type="TileSetAtlasSource" id=5]
-texture = ExtResource( 13 )
-texture_region_size = Vector2i(8, 8)
-0:0/next_alternative_id = 2
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0, 1, 0.33)
-0:0/1 = 1
-0:0/1/flip_h = true
-0:0/1/modulate = Color(1, 0, 1, 0.33)
-
-[sub_resource type="TileSet" id=1]
-tile_size = Vector2i(8, 8)
-sources/0 = SubResource( 4 )
-sources/1 = SubResource( 5 )
-
-[sub_resource type="TileSetAtlasSource" id=6]
-texture = ExtResource( 15 )
-texture_region_size = Vector2i(8, 8)
-0:0/next_alternative_id = 2
-0:0/0 = 0
-0:0/0/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-0:0/1 = 1
-0:0/1/flip_h = true
-0:0/1/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-1:0/next_alternative_id = 2
-1:0/0 = 0
-1:0/0/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-1:0/1 = 1
-1:0/1/flip_h = true
-1:0/1/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-2:0/next_alternative_id = 2
-2:0/0 = 0
-2:0/0/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-2:0/1 = 1
-2:0/1/flip_h = true
-2:0/1/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-3:0/next_alternative_id = 2
-3:0/0 = 0
-3:0/0/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-3:0/1 = 1
-3:0/1/flip_h = true
-3:0/1/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-4:0/0 = 0
-4:0/0/modulate = Color(0.223529, 0.223529, 0.309804, 1)
-
-[sub_resource type="TileSetAtlasSource" id=7]
-texture = ExtResource( 12 )
-texture_region_size = Vector2i(8, 8)
-0:2/next_alternative_id = 7
-0:2/0 = 0
-0:2/0/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/1 = 1
-0:2/1/flip_h = true
-0:2/1/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/2 = 2
-0:2/2/flip_v = true
-0:2/2/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/3 = 3
-0:2/3/flip_h = true
-0:2/3/flip_v = true
-0:2/3/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/4 = 4
-0:2/4/transpose = true
-0:2/4/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/5 = 5
-0:2/5/flip_h = true
-0:2/5/transpose = true
-0:2/5/modulate = Color(0.513726, 0.529412, 0, 1)
-0:2/6 = 6
-0:2/6/flip_v = true
-0:2/6/transpose = true
-0:2/6/modulate = Color(0.513726, 0.529412, 0, 1)
-1:2/0 = 0
-1:2/0/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/next_alternative_id = 7
-2:2/0 = 0
-2:2/0/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/1 = 1
-2:2/1/flip_h = true
-2:2/1/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/2 = 2
-2:2/2/flip_v = true
-2:2/2/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/3 = 3
-2:2/3/flip_h = true
-2:2/3/flip_v = true
-2:2/3/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/4 = 4
-2:2/4/transpose = true
-2:2/4/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/5 = 5
-2:2/5/flip_h = true
-2:2/5/transpose = true
-2:2/5/modulate = Color(0.513726, 0.529412, 0, 1)
-2:2/6 = 6
-2:2/6/flip_v = true
-2:2/6/transpose = true
-2:2/6/modulate = Color(0.513726, 0.529412, 0, 1)
-
-[sub_resource type="TileSetAtlasSource" id=8]
-texture = ExtResource( 12 )
-texture_region_size = Vector2i(8, 8)
-0:3/next_alternative_id = 4
-0:3/0 = 0
-0:3/0/modulate = Color(0.670588, 0.215686, 0.541176, 1)
-0:3/1 = 1
-0:3/1/flip_h = true
-0:3/1/modulate = Color(0.670588, 0.215686, 0.541176, 1)
-0:3/2 = 2
-0:3/2/flip_v = true
-0:3/2/modulate = Color(0.670588, 0.215686, 0.541176, 1)
-0:3/3 = 3
-0:3/3/flip_h = true
-0:3/3/flip_v = true
-0:3/3/modulate = Color(0.670588, 0.215686, 0.541176, 1)
-
-[sub_resource type="TileSet" id=2]
-tile_size = Vector2i(8, 8)
-sources/4 = SubResource( 6 )
-sources/5 = SubResource( 7 )
-sources/6 = SubResource( 8 )
-
-[sub_resource type="TileSetAtlasSource" id=9]
-texture = ExtResource( 13 )
-texture_region_size = Vector2i(8, 8)
-0:0/next_alternative_id = 2
-0:0/0 = 0
-0:0/0/modulate = Color(0, 1, 0, 0.14902)
-0:0/1 = 1
-0:0/1/flip_h = true
-0:0/1/modulate = Color(0, 1, 0, 0.14902)
-
-[sub_resource type="TileSetAtlasSource" id=10]
-texture = ExtResource( 14 )
-texture_region_size = Vector2i(8, 8)
-0:0/0 = 0
-0:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-1:0/0 = 0
-1:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-2:0/next_alternative_id = 2
-2:0/0 = 0
-2:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-2:0/1 = 1
-2:0/1/flip_h = true
-2:0/1/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-3:0/0 = 0
-3:0/0/modulate = Color(0.698039, 0.698039, 0.858824, 1)
-
-[sub_resource type="TileSet" id=3]
-tile_size = Vector2i(8, 8)
-sources/0 = SubResource( 9 )
-sources/2 = SubResource( 10 )
-
 [node name="Stage" type="Node2D"]
 script = ExtResource( 7 )
 palette = 2
@@ -208,30 +31,23 @@ color_grass = Color( 0.513726, 0.529412, 0, 1 )
 color_wood = Color( 0.670588, 0.215686, 0.541176, 1 )
 
 [node name="SolidTileMap" parent="." instance=ExtResource( 1 )]
-tile_set = SubResource( 1 )
-format = 2
-layer_0/tile_data = PackedInt32Array(-589841, 1, 65536, -589840, 1, 65536, -589839, 1, 65536, -589838, 1, 65536, -589837, 1, 65536, -589835, 65536, 65536, -589834, 0, 0, -589833, 65536, 65536, -589832, 65536, 65536, -589831, 0, 65536, -589830, 65536, 65536, -589829, 65536, 65536, -589828, 0, 0, -589827, 65536, 65536, -589826, 65536, 65536, -589825, 0, 65536, -655360, 65536, 65536, -655359, 0, 0, -655358, 65536, 65536, -655357, 0, 65536, -655356, 65536, 65536, -655355, 0, 65536, -655354, 65536, 65536, -524305, 1, 65536, -524301, 0, 0, -524300, 65536, 65536, -524299, 0, 65536, -589818, 0, 0, -589817, 65536, 65536, -589816, 0, 65536, -458769, 1, 65536, -458765, 65536, 65536, -524280, 65536, 65536, -393233, 1, 65536, -393229, 0, 0, -458744, 0, 0, -327697, 1, 65536, -327693, 0, 0, -393211, 0, 0, -393210, 65536, 65536, -393209, 0, 65536, -393208, 65536, 65536, -262161, 1, 65536, -262157, 65536, 65536, -262156, 0, 0, -262155, 65536, 65536, -262154, 0, 65536, -327675, 0, 0, -196625, 1, 65536, -196618, 65536, 65536, -262139, 65536, 65536, -131089, 1, 65536, -131082, 0, 0, -131081, 65536, 65536, -131080, 65536, 65536, -131079, 0, 65536, -131078, 65536, 65536, -196603, 0, 65536, -65553, 1, 65536, -131067, 0, 65536, -17, 1, 65536, -6, 65536, 65536, -65531, 65536, 65536, 65519, 1, 65536, 65520, 1, 65536, 65521, 1, 65536, 65522, 1, 65536, 65523, 1, 65536, 65524, 1, 65536, 65525, 1, 65536, 65526, 1, 65536, 65527, 1, 65536, 65528, 1, 65536, 65529, 1, 65536, 65530, 0, 0, 65531, 65536, 65536, 65532, 65536, 65536, 65533, 0, 0, 65534, 65536, 65536, 65535, 65536, 65536, 0, 0, 65536, 1, 65536, 65536, 2, 65536, 65536, 3, 0, 0, 4, 65536, 65536, 5, 0, 65536)
 tile_color = Color( 0.698039, 0.698039, 0.858824, 1 )
 
+tile_map_data = PackedByteArray("AADv//b/AQAAAAAAAQDw//b/AQAAAAAAAQDx//b/AQAAAAAAAQDy//b/AQAAAAAAAQDz//b/AQAAAAAAAQD1//b/AAABAAAAAQD2//b/AAAAAAAAAAD3//b/AAABAAAAAQD4//b/AAABAAAAAQD5//b/AAAAAAAAAQD6//b/AAABAAAAAQD7//b/AAABAAAAAQD8//b/AAAAAAAAAAD9//b/AAABAAAAAQD+//b/AAABAAAAAQD///b/AAAAAAAAAQAAAPb/AAABAAAAAQABAPb/AAAAAAAAAAACAPb/AAABAAAAAQADAPb/AAAAAAAAAQAEAPb/AAABAAAAAQAFAPb/AAAAAAAAAQAGAPb/AAABAAAAAQDv//f/AQAAAAAAAQDz//f/AAAAAAAAAAD0//f/AAABAAAAAQD1//f/AAAAAAAAAQAGAPf/AAAAAAAAAAAHAPf/AAABAAAAAQAIAPf/AAAAAAAAAQDv//j/AQAAAAAAAQDz//j/AAABAAAAAQAIAPj/AAABAAAAAQDv//n/AQAAAAAAAQDz//n/AAAAAAAAAAAIAPn/AAAAAAAAAADv//r/AQAAAAAAAQDz//r/AAAAAAAAAAAFAPr/AAAAAAAAAAAGAPr/AAABAAAAAQAHAPr/AAAAAAAAAQAIAPr/AAABAAAAAQDv//v/AQAAAAAAAQDz//v/AAABAAAAAQD0//v/AAAAAAAAAAD1//v/AAABAAAAAQD2//v/AAAAAAAAAQAFAPv/AAAAAAAAAADv//z/AQAAAAAAAQD2//z/AAABAAAAAQAFAPz/AAABAAAAAQDv//3/AQAAAAAAAQD2//3/AAAAAAAAAAD3//3/AAABAAAAAQD4//3/AAABAAAAAQD5//3/AAAAAAAAAQD6//3/AAABAAAAAQAFAP3/AAAAAAAAAQDv//7/AQAAAAAAAQAFAP7/AAAAAAAAAQDv////AQAAAAAAAQD6////AAABAAAAAQAFAP//AAABAAAAAQDv/wAAAQAAAAAAAQDw/wAAAQAAAAAAAQDx/wAAAQAAAAAAAQDy/wAAAQAAAAAAAQDz/wAAAQAAAAAAAQD0/wAAAQAAAAAAAQD1/wAAAQAAAAAAAQD2/wAAAQAAAAAAAQD3/wAAAQAAAAAAAQD4/wAAAQAAAAAAAQD5/wAAAQAAAAAAAQD6/wAAAAAAAAAAAAD7/wAAAAABAAAAAQD8/wAAAAABAAAAAQD9/wAAAAAAAAAAAAD+/wAAAAABAAAAAQD//wAAAAABAAAAAQAAAAAAAAAAAAAAAQABAAAAAAABAAAAAQACAAAAAAABAAAAAQADAAAAAAAAAAAAAAAEAAAAAAABAAAAAQAFAAAAAAAAAAAAAQA=")
 [node name="SpikeTileMap" parent="." instance=ExtResource( 5 )]
-format = 2
-layer_0/tile_data = PackedInt32Array(-5, 131072, 0, -4, 131072, 0, -3, 131072, 0, -2, 131072, 0, -1, 131072, 0, -65536, 131072, 0, -65535, 131072, 0, -65534, 131072, 0, -65533, 131072, 0, -65532, 131072, 0)
 
+tile_map_data = PackedByteArray("AAD7////AAACAAAAAAD8////AAACAAAAAAD9////AAACAAAAAAD+////AAACAAAAAAD/////AAACAAAAAAAAAP//AAACAAAAAAABAP//AAACAAAAAAACAP//AAACAAAAAAADAP//AAACAAAAAAAEAP//AAACAAAAAAA=")
 [node name="DetailTileMap" parent="." instance=ExtResource( 4 )]
 z_index = -11
-tile_set = SubResource( 2 )
-format = 2
-layer_0/tile_data = PackedInt32Array(-655372, 131077, 2, -655371, 5, 2, -655370, 5, 2, -655369, 5, 2, -655368, 5, 2, -655367, 5, 2, -655366, 5, 2, -655365, 131077, 65538, -655362, 131077, 2, -655361, 5, 2, -720896, 5, 2, -720895, 5, 2, -720894, 131077, 65538, -589836, 5, 393218, -655353, 196612, 65536, -655352, 65540, 65536, -655351, 196612, 0, -524296, 6, 196611, -524293, 131077, 131074, -524292, 6, 196611, -524291, 5, 2, -524290, 131077, 196610, -589822, 6, 196611, -589815, 65540, 65536, -589814, 196612, 0, -458766, 131077, 262146, -458764, 131077, 196610, -458760, 5, 196610, -458756, 6, 196611, -524287, 131077, 2, -524286, 5, 2, -524285, 131077, 327682, -524284, 131076, 0, -524283, 196612, 0, -524279, 4, 0, -524278, 196612, 0, -393230, 5, 393218, -393221, 131077, 2, -393220, 5, 2, -393219, 131077, 327682, -458751, 131077, 393218, -458750, 5, 2, -458749, 131077, 196610, -458743, 65540, 65536, -458742, 196612, 0, -327694, 5, 393218, -327685, 5, 2, -327684, 5, 2, -327683, 5, 2, -327681, 196612, 65536, -393216, 131076, 65536, -393207, 4, 65536, -393206, 131076, 65536, -262158, 5, 393218, -262149, 131077, 393218, -262148, 5, 2, -262147, 131077, 196610, -262145, 196612, 65536, -327680, 131076, 65536, -327673, 131076, 0, -327672, 4, 0, -327671, 131076, 65536, -196622, 131077, 393218, -196621, 5, 196610, -196620, 5, 196610, -196619, 5, 196610, -196617, 131077, 327682, -262140, 131077, 262146, -196604, 5, 393218, -65545, 131077, 131074, -65544, 5, 2, -65543, 131077, 196610, -131072, 5, 2, -131068, 131077, 393218, -131066, 131077, 327682, -14, 131076, 0, -13, 4, 0, -12, 196612, 0, -65536, 6, 196611, -65530, 5, 327682, 65521, 196612, 65536, 65522, 4, 65536, 65523, 65540, 65536, 65524, 4, 65536, 65525, 131076, 65536, 6, 5, 327682, 131058, 131076, 0, 131059, 4, 0, 131060, 196612, 0, 131068, 131077, 131074, 131069, 5, 196610, 131070, 131077, 196610, 65537, 131077, 131074, 65538, 5, 196610, 65539, 5, 196610, 65540, 5, 196610, 65541, 5, 196610, 65542, 131077, 196610)
 brick_color = Color( 0.223529, 0.223529, 0.309804, 1 )
 grass_color = Color( 0.513726, 0.529412, 0, 1 )
 wood_color = Color( 0.670588, 0.215686, 0.541176, 1 )
 
+tile_map_data = PackedByteArray("AAD0//X/BQACAAIAAAD1//X/BQAAAAIAAAD2//X/BQAAAAIAAAD3//X/BQAAAAIAAAD4//X/BQAAAAIAAAD5//X/BQAAAAIAAAD6//X/BQAAAAIAAAD7//X/BQACAAIAAQD+//X/BQACAAIAAAD///X/BQAAAAIAAAAAAPX/BQAAAAIAAAABAPX/BQAAAAIAAAACAPX/BQACAAIAAQD0//b/BQAAAAIABgAHAPb/BAADAAAAAQAIAPb/BAABAAAAAQAJAPb/BAADAAAAAAD4//f/BgAAAAMAAwD7//f/BQACAAIAAgD8//f/BgAAAAMAAwD9//f/BQAAAAIAAAD+//f/BQACAAIAAwACAPf/BgAAAAMAAwAJAPf/BAABAAAAAQAKAPf/BAADAAAAAADy//j/BQACAAIABAD0//j/BQACAAIAAwD4//j/BQAAAAIAAwD8//j/BgAAAAMAAwABAPj/BQACAAIAAAACAPj/BQAAAAIAAAADAPj/BQACAAIABQAEAPj/BAACAAAAAAAFAPj/BAADAAAAAAAJAPj/BAAAAAAAAAAKAPj/BAADAAAAAADy//n/BQAAAAIABgD7//n/BQACAAIAAAD8//n/BQAAAAIAAAD9//n/BQACAAIABQABAPn/BQACAAIABgACAPn/BQAAAAIAAAADAPn/BQACAAIAAwAJAPn/BAABAAAAAQAKAPn/BAADAAAAAADy//r/BQAAAAIABgD7//r/BQAAAAIAAAD8//r/BQAAAAIAAAD9//r/BQAAAAIAAAD///r/BAADAAAAAQAAAPr/BAACAAAAAQAJAPr/BAAAAAAAAQAKAPr/BAACAAAAAQDy//v/BQAAAAIABgD7//v/BQACAAIABgD8//v/BQAAAAIAAAD9//v/BQACAAIAAwD///v/BAADAAAAAQAAAPv/BAACAAAAAQAHAPv/BAACAAAAAAAIAPv/BAAAAAAAAAAJAPv/BAACAAAAAQDy//z/BQACAAIABgDz//z/BQAAAAIAAwD0//z/BQAAAAIAAwD1//z/BQAAAAIAAwD3//z/BQACAAIABQAEAPz/BQACAAIABAAEAP3/BQAAAAIABgD3//7/BQACAAIAAgD4//7/BQAAAAIAAAD5//7/BQACAAIAAwAAAP7/BQAAAAIAAAAEAP7/BQACAAIABgAGAP7/BQACAAIABQDy////BAACAAAAAADz////BAAAAAAAAAD0////BAADAAAAAAAAAP//BgAAAAMAAwAGAP//BQAAAAIABQDx/wAABAADAAAAAQDy/wAABAAAAAAAAQDz/wAABAABAAAAAQD0/wAABAAAAAAAAQD1/wAABAACAAAAAQAGAAAABQAAAAIABQDy/wEABAACAAAAAADz/wEABAAAAAAAAAD0/wEABAADAAAAAAD8/wEABQACAAIAAgD9/wEABQAAAAIAAwD+/wEABQACAAIAAwABAAEABQACAAIAAgACAAEABQAAAAIAAwADAAEABQAAAAIAAwAEAAEABQAAAAIAAwAFAAEABQAAAAIAAwAGAAEABQACAAIAAwA=")
 [node name="ObscureMap" parent="." instance=ExtResource( 10 )]
-tile_set = SubResource( 3 )
-format = 2
-layer_0/tile_data = PackedInt32Array(-524304, 0, 0, -524303, 0, 0, -524302, 0, 0, -458768, 0, 65536, -458767, 0, 65536, -458766, 0, 0, -393232, 0, 65536, -393231, 0, 65536, -393230, 0, 0, -327696, 0, 0, -327695, 0, 0, -327694, 0, 0, -262160, 0, 0, -262159, 0, 0, -262158, 0, 0, -196624, 0, 0, -196623, 0, 0, -196622, 0, 0, -196621, 0, 0, -196620, 0, 0, -196619, 0, 0, -131088, 0, 0, -131087, 0, 0, -131086, 0, 0, -131085, 0, 0, -131084, 0, 0, -131083, 0, 0, -65552, 0, 0, -65551, 0, 0, -65550, 0, 0, -65549, 0, 0, -65548, 0, 0, -65547, 0, 0, -65546, 0, 0, -65545, 0, 0, -65544, 0, 0, -65543, 0, 0, -65542, 131074, 65536, -16, 0, 0, -15, 0, 0, -14, 0, 0, -13, 0, 0, -12, 0, 0, -11, 0, 0, -10, 0, 0, -9, 0, 0, -8, 0, 0, -7, 0, 0)
 tile_color = Color( 0.698039, 0.698039, 0.858824, 1 )
 
+tile_map_data = PackedByteArray("AADw//f/AAAAAAAAAADx//f/AAAAAAAAAADy//f/AAAAAAAAAADw//j/AAAAAAAAAQDx//j/AAAAAAAAAQDy//j/AAAAAAAAAADw//n/AAAAAAAAAQDx//n/AAAAAAAAAQDy//n/AAAAAAAAAADw//r/AAAAAAAAAADx//r/AAAAAAAAAADy//r/AAAAAAAAAADw//v/AAAAAAAAAADx//v/AAAAAAAAAADy//v/AAAAAAAAAADw//z/AAAAAAAAAADx//z/AAAAAAAAAADy//z/AAAAAAAAAADz//z/AAAAAAAAAAD0//z/AAAAAAAAAAD1//z/AAAAAAAAAADw//3/AAAAAAAAAADx//3/AAAAAAAAAADy//3/AAAAAAAAAADz//3/AAAAAAAAAAD0//3/AAAAAAAAAAD1//3/AAAAAAAAAADw//7/AAAAAAAAAADx//7/AAAAAAAAAADy//7/AAAAAAAAAADz//7/AAAAAAAAAAD0//7/AAAAAAAAAAD1//7/AAAAAAAAAAD2//7/AAAAAAAAAAD3//7/AAAAAAAAAAD4//7/AAAAAAAAAAD5//7/AAAAAAAAAAD6//7/AgACAAAAAQDw////AAAAAAAAAADx////AAAAAAAAAADy////AAAAAAAAAADz////AAAAAAAAAAD0////AAAAAAAAAAD1////AAAAAAAAAAD2////AAAAAAAAAAD3////AAAAAAAAAAD4////AAAAAAAAAAD5////AAAAAAAAAAA=")
 [node name="CamBounds" type="Node2D" parent="."]
 position = Vector2( -16, -36 )
 script = ExtResource( 3 )

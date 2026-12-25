@@ -7,8 +7,8 @@ extends Node
 var ghosts := []
 var ghost_count := 10
 
-var map_solid : TileMap
-var map_obscure : TileMap
+var map_solid : TileMapLayer
+var map_obscure : TileMapLayer
 
 var is_quit := false
 var is_level_select := false

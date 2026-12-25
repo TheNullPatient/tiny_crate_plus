@@ -1,12 +1,14 @@
 @tool
-extends TileMap
+extends TileMapLayer
 
 @export var brick_color := Color("5f574f"): set = set_brick_color
 @export var grass_color := Color("008751"): set = set_grass_color
 @export var wood_color := Color("ad0028"): set = set_wood_color
+var _palette_ready := false
 
 func _ready():
-	tile_set = tile_set.duplicate()
+	tile_set = tile_set.duplicate(true)
+	_palette_ready = true
 	if Engine.is_editor_hint(): return
 	
 	Shared.connect("background_signal", Callable(self, "background_signal"))
@@ -34,7 +36,7 @@ func background_signal():
 	visible = f > 0
 
 func _set_source_modulate(source_id: int, color: Color):
-	if tile_set == null: return
+	if !_palette_ready or tile_set == null: return
 	var source = tile_set.get_source(source_id)
 	if !(source is TileSetAtlasSource): return
 	var src: TileSetAtlasSource = source
