@@ -7,7 +7,7 @@
 - Проект уже открывался в Godot 4 (появились `*.uid` у шейдеров), но скрипты не парсятся.
 
 ### Масштаб (посчитано по репозиторию)
-- `.gd`: 56 файлов, `.tscn`: 70+ (из них `src/map/*.tscn` — 42 уровня).
+- `.gd`: 55 файлов (включая постоянные тесты), `.tscn`: 70 (из них `src/map/*.tscn` — 37 сцен: 36 уровней + `win`).
 - Шейдеры: 5 × `.gdshader` + 2 × `.shader` (`outline2D_outer.shader`, `scrollx.shader`).
 
 ---
@@ -88,13 +88,13 @@
 - [x] `format=2` → Godot 4 успешно загружает и перезаписывает в `format=3` при сохранении сцены
 
 ### 3.2. TileMap → TileMapLayer (главный объём)
-- [ ] (отложено) Вынести встроенные `TileSet` в отдельные `.tres` (тайлсеты: solid bricks, spikes, detail bricks/grass/wood, obscure)
-- [ ] (отложено) Заменить узлы `TileMap` → `TileMapLayer` (4 сцены: `SolidTileMap.tscn`, `SpikeTileMap.tscn`, `DetailTileMap.tscn`, `ObscureMap.tscn`)
-- [x] Пересобрать клетки на всех 42 уровнях `src/map/*.tscn` (старый `tile_data` `PoolIntArray` не переносится)
+- [x] Вынести встроенные `TileSet` в отдельные `.tres` (`src/stage/{Solid,Spike,Detail,Obscure}TileMap.tres`)
+- [x] Заменить узлы `TileMap` → `TileMapLayer` (4 сцены: `SolidTileMap.tscn`, `SpikeTileMap.tscn`, `DetailTileMap.tscn`, `ObscureMap.tscn`)
+- [x] Пересобрать клетки на всех 37 сценах `src/map/*.tscn` (36 уровней + `win`) и в превью `StartMenu.tscn` / `Creator.tscn`
 - [x] Восстановить `z_index` слоёв (DetailTileMap = -11 и т.д.)
-- [x] Проверить модуляцию цветов: `tile_set.tile_set_modulate()` → `modulate` слоя / TintColor тайла
-- [x] Адаптировать `Shared.map_solid` / `Shared.map_obscure` (проверено с текущими `TileMap`)
-- [x] Адаптировать `Actor.gd:is_area_solid_tile()` (проверено с текущими `TileMap`)
+- [x] Проверить модуляцию цветов: палитра применяется к дубликату `TileSet` на инстансе карты, общие `.tres` не мутируются
+- [x] Адаптировать `Shared.map_solid` / `Shared.map_obscure` под `TileMapLayer`
+- [x] Адаптировать `Actor.gd:is_area_solid_tile()` и `SpikeTileMap.gd` (`get_cell_source_id`, `get_used_cells`)
 
 ### 3.3. Шейдеры
 - [x] Проверить 5 × `.gdshader` на G4-синтаксис (`shader_type canvas_item`, `TEXTURE`, `UV`, `COLOR`)
@@ -111,7 +111,14 @@
 - [x] Реплеи/призраки (`Shared.gd`)
 - [x] Тач-кнопки (`autoload/touch_screen.*`)
 - [x] Меню: StartMenu, Options, KeyMenu, Creator, select
-- [x] Пройти все 42 уровня на отображение и коллизии
+- [x] Все 37 сцен карт (36 уровней + `win`): загрузка, клетки и коллизии сверяются с `tests/map_baseline.json`
+- [x] Постоянный набор тестов `tests/test_runner.gd`: настройки проекта, 39 сцен (37 карт + Creator + StartMenu), палитры, игровые smoke-проверки, меню, опции, слоты, реплеи, миграция клавиш
+
+### Запуск тестов
+```sh
+HOME="$(mktemp -d)" godot --headless --path . res://tests/test_runner.tscn
+```
+Ожидаемый результат: `FAILED: 0`, код выхода `0`.
 
 ---
 
@@ -146,10 +153,10 @@
 ## Заметки
 - `onready`, `func _ready()`, `preload`, `load`, `emit_signal`, `randi()`, `randf()` — в G4 остаются валидными, менять не нужно.
 - Большая часть Этапа 1–2 механическая — можно автоматизировать sed/скриптом, но `setget` и `export (Array, Color)` требуют ручной проверки.
-- Самый рискованный участок — Этап 3.2 (TileMap + 42 уровня).
-- Перед правками обязательно сделать бэкап-коммит (Этап 0).
-- Миграция на Godot 4.8 выполнена: 42 сцены карт (36 обычных уровней + `win`), TileMap-слои, шейдеры, шрифты, меню и сохранения работают.
-- `TileMap` оставлены вместо `TileMapLayer` (в 4.8 они поддерживаются); вынос TileSet в `.tres` и переход на `TileMapLayer` отложены на отдельный этап.
+- Этап 3.2 завершён: 37 сцен карт (36 уровней + `win`) и меню-превью используют `TileMapLayer` и общие `TileSet` в `.tres`.
+- Миграция на Godot 4.8 выполнена: сцены карт, TileMapLayer, общие `.tres`, шейдеры, шрифты, меню и сохранения работают.
+- Проверка реальных режимов окна, безрамочного окна и ввода с физического геймпада/тача требует запуска не в headless.
+- Сравнение с оригинальным рантаймом Godot 3.6 недоступно; паритет опирается на исходники и baseline-фикстуры.
 - Старые сохранения `keys.tres` из Godot 3 автоматически мигрируются в `Shared.load_keys()` (scancode → keycode, joypad button mapping).
 - В GDScript 4 подклассы `Menu`/`Actor` больше не вызывают родительские `_ready`/`_physics_process`/`_input` автоматически — добавлены явные `super.*()`.
 - Редактор уровней и Plus-допы временно убраны из проекта — приоритет на стабильность и точное совпадение с оригиналом.

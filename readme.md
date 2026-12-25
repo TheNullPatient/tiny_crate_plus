@@ -1,9 +1,19 @@
 # ![icon](media/image/icon.png) Tiny Crate
-Made with Godot 3.6
+Made with Godot 3.6 · Ported to Godot 4.8 Mono (GDScript)
 
 Precision Puzzle Platformer Game
 
 Play on itch.io [harmonymonroe.itch.io/tinycrate](https://harmonymonroe.itch.io/tinycrate) ! (:
+
+## Migration status
+This branch migrates the original game to Godot 4.8 Mono while keeping GDScript and the original behavior of the 36-level campaign (`1-1`..`5-4`) plus the `win` scene. Menus, saves, replays, pixel-perfect rendering and snapping are preserved.
+
+The `TileMap` nodes have been converted to `TileMapLayer`, with the shared tilesets extracted to `src/stage/*.tres`. The level editor and other Plus features are temporarily removed while migration parity is stabilized.
+
+### Tests
+```sh
+HOME="$(mktemp -d)" godot --headless --path . res://tests/test_runner.tscn
+```
 
 ## License
 This is free and unencumbered software! See [UNLICENSE](UNLICENSE) for more information.
